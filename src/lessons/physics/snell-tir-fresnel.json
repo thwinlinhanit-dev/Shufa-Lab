@@ -1,0 +1,92 @@
+{
+  "id": "physics/snell-tir-fresnel",
+  "subject": "physics",
+  "instrumentId": "physics-snell-fresnel",
+  "title": "Snell's Law, Brewster's Angle & Total Internal Reflection",
+  "subtitle": "Why glass reflects more at grazing angles—and how polarized light vanishes at θB.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["boundary-condition", "trade-off", "conservation"],
+  "references": [
+    {
+      "title": "OpenStax University Physics Vol. 3 — Reflection, Refraction & Dispersion",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection"
+    }
+  ],
+  "honestyNote": "Fresnel equations assume an ideal planar, non-absorbing dielectric boundary at a single monochromatic wavelength (ignoring chromatic dispersion, thin-film interference coatings, and surface roughness).",
+  "initialParams": {
+    "n1": 1.5,
+    "n2": 1.0,
+    "incidentDeg": 30
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A light beam striking a glass-to-air boundary splits into two paths: part refracts into the air, and part reflects back inside. Tilt the incident angle past 41.8 degrees and the transmitted beam vanishes completely.",
+      "prompt": "Drag Incident Angle past the critical angle (41.8°).",
+      "targetParams": { "n1": 1.5, "n2": 1.0, "incidentDeg": 30 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Snell's Law balances tangential wave phase across the boundary: n₁ sin(θᵢ) = n₂ sin(θₜ). Because n₁ > n₂, θₜ bends away from the normal until sin(θₜ) hits 1.0 at the critical angle.",
+      "prompt": "Inspect the critical angle boundary at 41.8°.",
+      "targetParams": { "n1": 1.5, "n2": 1.0, "incidentDeg": 41.8 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Electromagnetic boundary conditions also depend on polarization. At Brewster's angle, the reflected and refracted rays form 90 degrees, preventing p-polarized dipoles from radiating backward—dropping Rp to zero.",
+      "prompt": "Switch to Air → Glass at Brewster's angle (56.3°) and watch Rp drop to 0%.",
+      "targetParams": { "n1": 1.0, "n2": 1.5, "incidentDeg": 56.3 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not assume a flat uncoated lens transmits 100% of light at any angle? Push toward grazing incidence (82°) and Fresnel reflectance spikes above 50%, blinding sensors with glare.",
+      "prompt": "Test a steep 82° grazing angle to observe Fresnel glare.",
+      "targetParams": { "n1": 1.0, "n2": 1.5, "incidentDeg": 82 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Total internal reflection turns a simple refractive index step into a zero-loss waveguide—enabling transoceanic fiber-optic cables to bounce terabits per second across thousands of kilometers.",
+      "prompt": "Trace how TIR enables fiber-optic transmission.",
+      "targetParams": { "n1": 1.5, "n2": 1.44, "incidentDeg": 78 },
+      "dominoSteps": [
+        "Glass fiber core (n=1.50) wrapped in cladding (n=1.44)",
+        "Grazing rays exceed 73.7° critical angle",
+        "100% lossless Total Internal Reflection at every bounce",
+        "Signals travel kilometers without metallic resistance"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Polarized sunglasses block horizontally s-polarized glare bouncing near Brewster's angle off water or asphalt, while gas lasers place Brewster windows at tube ends for zero-loss p-polarized gain.",
+      "prompt": "Compare s-polarized glare vs p-polarized transmission at 53° on water (n₂=1.33).",
+      "targetParams": { "n1": 1.0, "n2": 1.33, "incidentDeg": 53.1 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Align a p-polarized laser from Air (n₁ = 1.00) into Crown Glass (n₂ = 1.50) so p-polarized reflection loss Rp ≤ 0.25% AND the refracted beam hits the detector at 32°–35°.",
+      "prompt": "Tune Incident Angle to Brewster's angle for Air → Glass, then Check Solution.",
+      "targetParams": { "n1": 1.0, "n2": 1.5, "incidentDeg": 20 }
+    }
+  ]
+}

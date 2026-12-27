@@ -1,0 +1,88 @@
+{
+  "id": "physics/damped-oscillator",
+  "subject": "physics",
+  "instrumentId": "physics-damped-oscillator",
+  "title": "Damped Oscillators & Critical Damping Control",
+  "subtitle": "Why car shock absorbers, door closers, and analog needles hunt for ζ = 1.0.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["feedback-loop", "trade-off", "boundary-condition"],
+  "references": [
+    {
+      "title": "OpenStax University Physics Vol. 1 — 15.5 Damped Oscillations",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations"
+    }
+  ],
+  "honestyNote": "Solves the ideal linear second-order ODE mx″ + cx′ + kx = 0 with viscous velocity-proportional damping and zero external driving force. Real shocks and buildings exhibit nonlinear friction, hydraulic valving asymmetry, and forced resonance.",
+  "initialParams": { "dampingC": 2.0, "stiffnessK": 16, "massM": 1.0 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Release a stretched spring with almost no shock absorber and it bounces back and forth inside an exponentially shrinking amber envelope—wasting seconds oscillating around equilibrium.",
+      "prompt": "Compare Bouncy (ζ=0.2) against Critical (ζ=1.0).",
+      "targetParams": { "dampingC": 1.6, "stiffnessK": 16, "massM": 1.0 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "The dimensionless damping ratio ζ = c / (2√km) collapses mass, stiffness, and friction into one universal number. ζ < 1 rings, ζ = 1 stops fastest without overshoot, ζ > 1 oozes slowly.",
+      "prompt": "Change Mass or Stiffness and watch the critical damping target c_crit shift live.",
+      "targetParams": { "dampingC": 8.0, "stiffnessK": 16, "massM": 1.0 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "At ζ = 1, the characteristic equation has a single repeated real root (−ω₀). Both decay speed and non-oscillation are maximized together—settling into ±5% equilibrium in ~1.2 seconds!",
+      "prompt": "Verify zero overshoot and rapid settling time at ζ = 1.0.",
+      "targetParams": { "dampingC": 8.0, "stiffnessK": 16, "massM": 1.0 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not crank damping as high as possible to guarantee zero bounce? Push c to 20 N·s/m (Overdamped) and settling time triples past 4 seconds—like slamming a door stuffed with thick molasses.",
+      "prompt": "Tap Overdamped (ζ=2.5) and compare settling time to Critical.",
+      "targetParams": { "dampingC": 20.0, "stiffnessK": 16, "massM": 1.0 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "The identical differential equation governs RLC electrical circuits, robotic arm PID controllers, and building tuned mass dampers—meaning 'too little damping rings, too much damping lags' transfers everywhere.",
+      "prompt": "Trace the under-vs-overdamped trade-off chain.",
+      "targetParams": { "dampingC": 1.2, "stiffnessK": 24, "massM": 1.0 },
+      "dominoSteps": [
+        "Too little friction (ζ ≪ 1): stored energy converts endlessly KE ↔ PE",
+        "Excessive friction (ζ ≫ 1): slow exponential decay root dominates",
+        "Critical boundary (ζ = 1): repeated root maximizes non-oscillatory decay",
+        "Identical physics rules car shocks, RLC filters, and PID control loops"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Precision weighing scales, galvanometer needles, high-speed camera gimbals, and Taipei 101's 660-ton pendulum all target ζ between 0.7 and 1.0 so readings lock instantly.",
+      "prompt": "Test ζ = 0.7 (c = 5.6 N·s/m) to see why engineers sometimes accept tiny 4% overshoot.",
+      "targetParams": { "dampingC": 5.6, "stiffnessK": 16, "massM": 1.0 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Tune damping coefficient c to reach the Critically Damped zone (0.94 ≤ ζ ≤ 1.06, overshoot ≤ 0.5%) for whatever mass and stiffness are loaded.",
+      "prompt": "Dial c until ζ ≈ 1.00, then Check Solution.",
+      "targetParams": { "dampingC": 2.0, "stiffnessK": 25, "massM": 1.0 }
+    }
+  ]
+}

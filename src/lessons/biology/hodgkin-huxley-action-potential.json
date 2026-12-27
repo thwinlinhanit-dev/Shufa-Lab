@@ -1,0 +1,88 @@
+{
+  "id": "biology/hodgkin-huxley-action-potential",
+  "subject": "biology",
+  "instrumentId": "biology-hodgkin-huxley",
+  "title": "Action Potentials, Ion Gates & the Refractory Period",
+  "subtitle": "How competing Na⁺ positive feedback and K⁺ negative feedback turn analog current into binary neural spikes.",
+  "estimatedMinutes": 6,
+  "mentalModels": ["feedback-loop", "boundary-condition", "pressure-flow"],
+  "references": [
+    {
+      "title": "OpenStax Biology 2e — Ch. 35.2 How Neurons Communicate",
+      "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+    }
+  ],
+  "honestyNote": "Integrates the classical 1952 Hodgkin-Huxley giant squid axon ODEs at 6.3 °C with space-clamped uniform membrane potential. Myelinated mammalian axons add saltatory Nodes of Ranvier and dozens of specialized channel subtypes.",
+  "initialParams": { "stimulusCurrentUa": 14, "secondPulseDelayMs": 11, "naChannelBlockPct": 0 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Unlike copper wires whose voltage fades smoothly with distance, a neuron speaks in all-or-nothing +38 mV digital spikes. Below −55 mV threshold nothing fires; cross −55 mV and the membrane explodes upward!",
+      "prompt": "Slide Pulse 1 Current from 5 µA/cm² up past threshold (~8 µA/cm²).",
+      "targetParams": { "stimulusCurrentUa": 5, "secondPulseDelayMs": 11, "naChannelBlockPct": 0 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Watch the green gNa curve vs red gK curve below: crossing threshold triggers runaway Na⁺ channel opening (positive feedback!), slamming Vm toward +38 mV before slower K⁺ channels open to drag voltage back down.",
+      "prompt": "Trigger a full spike at 14 µA/cm² and inspect gNa peaking right before Vm.",
+      "targetParams": { "stimulusCurrentUa": 14, "secondPulseDelayMs": 11, "naChannelBlockPct": 0 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "After spiking, the membrane plunges into a −76 mV hyperpolarized dip while Na⁺ inactivation gates stay jammed shut. Pull Pulse 2 Delay to 3.5 ms: even a huge second shock produces zero spike!",
+      "prompt": "Slide Pulse 2 Delay to 3.5 ms to hit the absolute refractory wall.",
+      "targetParams": { "stimulusCurrentUa": 14, "secondPulseDelayMs": 3.5, "naChannelBlockPct": 0 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not stay open forever so neurons can fire 10,000 times per second? Without a refractory wake behind every spike, depolarization would echo backward along the axon—turning clean one-way signals into colliding chaos.",
+      "prompt": "Compare Pulse 2 Delay at 5.0 ms vs 12.0 ms.",
+      "targetParams": { "stimulusCurrentUa": 14, "secondPulseDelayMs": 5.0, "naChannelBlockPct": 0 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Because every spike reaches roughly +38 mV regardless of stimulus size, sensory intensity cannot be encoded in spike height—so the brain encodes brightness, sound, or pain purely as spike firing rate!",
+      "prompt": "Raise Pulse 1 from 10 to 25 µA/cm² and notice peak amplitude stays ~+38 mV.",
+      "targetParams": { "stimulusCurrentUa": 25, "secondPulseDelayMs": 11, "naChannelBlockPct": 0 },
+      "dominoSteps": [
+        "Positive-feedback Na⁺ influx drives membrane to a standardized +38 mV peak",
+        "Na⁺ inactivation and K⁺ efflux enforce a fixed ~3–10 ms refractory cooldown",
+        "Stronger stimuli fire earlier during relative recovery instead of growing taller",
+        "Nervous systems encode analog intensity as digital spike frequency"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Local anesthetics like lidocaine and pufferfish tetrodotoxin (TTX) selectively plug voltage-gated Na⁺ pores. Drag Na⁺ Channel Block to 70% and watch pain impulses vanish completely!",
+      "prompt": "Increase Na⁺ Channel Block to 70% to silence the axon.",
+      "targetParams": { "stimulusCurrentUa": 18, "secondPulseDelayMs": 11, "naChannelBlockPct": 70 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Starting from a partially anesthetized, subthreshold refractory axon, restore BOTH action potentials so Spike 1 ≥ +20 mV and Spike 2 ≥ +15 mV.",
+      "prompt": "Clear the Na⁺ block, cross threshold, and clear the refractory window, then Check Solution.",
+      "targetParams": { "stimulusCurrentUa": 5, "secondPulseDelayMs": 3.5, "naChannelBlockPct": 55 }
+    }
+  ]
+}

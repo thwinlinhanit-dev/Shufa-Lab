@@ -1,0 +1,88 @@
+{
+  "id": "art/bezier-easing-motion",
+  "subject": "art",
+  "instrumentId": "art-bezier-easing",
+  "title": "Cubic Bézier Easing & the Physics of Natural Motion",
+  "subtitle": "Why linear animations feel robotic—and how two control handles sculpt velocity.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["trade-off", "boundary-condition", "conservation"],
+  "references": [
+    {
+      "title": "W3C CSS Easing Functions Level 1 — Cubic Bézier Curves",
+      "url": "https://www.w3.org/TR/css-easing-1/#cubic-bezier-easing-functions"
+    }
+  ],
+  "honestyNote": "Evaluates a single deterministic 1D CSS cubic-bezier mapping solved via bisection. Real interactive spring engines (damped harmonic oscillators) preserve user swipe momentum and respond continuously to interruption mid-flight.",
+  "initialParams": { "x1": 0.22, "y1": 1.0, "x2": 0.36, "y2": 1.0 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A cubic Bézier curve maps normalized time (horizontal) to progress (vertical) using two magnetic control handles. Its slope at every instant is the moving object's exact velocity.",
+      "prompt": "Click Run Motion Race to compare the sky-blue Bézier dot against gray linear motion.",
+      "targetParams": { "x1": 0.22, "y1": 1.0, "x2": 0.36, "y2": 1.0 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Handle P1 pulls the starting tangent (launch speed = y₁ / x₁), while handle P2 pulls the ending tangent (landing speed = (1 − y₂) / (1 − x₂)). Both handles tug smoothly without sharp kinks.",
+      "prompt": "Slide P1 Value (y₁) up and watch Launch Speed jump on the right velocity plot.",
+      "targetParams": { "x1": 0.16, "y1": 1.0, "x2": 0.36, "y2": 1.0 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Real doors, drawers, and UI cards respond instantly to your hand, then yield to friction until landing softly. Fast launch plus gentle deceleration reads as nimble yet physical.",
+      "prompt": "Tap Crisp Out and observe the tall initial velocity spike decaying gently to 0.",
+      "targetParams": { "x1": 0.22, "y1": 1.0, "x2": 0.36, "y2": 1.0 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not leave every transition on simple Linear? Linear motion slams into full speed at millisecond zero and halts dead like a brick wall—feeling harsh, jarring, and lifeless.",
+      "prompt": "Tap Linear and run the race to feel the dead-stop velocity cliff.",
+      "targetParams": { "x1": 0, "y1": 0, "x2": 1, "y2": 1 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Pushing y₁ above 1.0 creates elastic overshoot—delightful on a tiny playful badge, yet dizzying when abused across large full-screen page layouts where excess motion triggers fatigue.",
+      "prompt": "Tap Spring Overshoot (y₁ = 1.32) and notice the dot fly past 100% before settling.",
+      "targetParams": { "x1": 0.34, "y1": 1.32, "x2": 0.64, "y2": 1.0 },
+      "dominoSteps": [
+        "Pulling P1 value y₁ above 1.0 lifts the curve beyond its destination",
+        "Derivative dy/dt crosses zero and turns briefly negative",
+        "Object overshoots past the finish line and rebounds backward",
+        "Playful on micro-icons; fatiguing on large architectural transitions"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Every design system—from Apple iOS sheets to Material Design 3 and Pixar keyframe graph editors—curates a small vocabulary of cubic Bézier curves tuned by launch and landing slope.",
+      "prompt": "Test a Material-style curve (0.20, 0.00, 0.00, 1.00).",
+      "targetParams": { "x1": 0.2, "y1": 0.0, "x2": 0.0, "y2": 1.0 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Craft a crisp, natural ease-out deceleration—launch speed ≥ 2.00×, landing speed ≤ 0.30×, and zero overshoot or backward anticipation.",
+      "prompt": "Fix the sluggish overshooting curve, then Check Solution.",
+      "targetParams": { "x1": 0.65, "y1": 0.15, "x2": 0.65, "y2": 1.2 }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "art/halftone-dithering",
+  "subject": "art",
+  "instrumentId": "art-halftone-dithering",
+  "title": "Halftoning, Error Diffusion & the 1-Bit Illusion",
+  "subtitle": "How newspaper ink and early pixel art trick the human retina into seeing smooth gradients with pure black and white.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["trade-off", "boundary-condition", "conservation"],
+  "references": [
+    {
+      "title": "Floyd, R. W. & Steinberg, L. (1976) — An Adaptive Algorithm for Spatial Greyscale",
+      "url": "https://en.wikipedia.org/wiki/Floyd%E2%80%93Steinberg_dithering"
+    }
+  ],
+  "honestyNote": "Simulates a 28×20 grayscale test sphere with linear brightness values and a 5×5 Gaussian retinal filter (σ = 1.15 px). Real offset printing presses also account for physical ink dot gain and stochastic blue-noise screening.",
+  "initialParams": { "algorithm": "floyd-steinberg", "bitDepth": 1 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Look at the left frame: every single pixel is strictly pure black (#000) or pure white (#FFF)—zero gray shades exist! Yet when your eye blurs those pixels at viewing distance on the right, a smooth 3D sphere emerges.",
+      "prompt": "Compare the 1-bit pixel grid on the left with the eye-filtered preview on the right.",
+      "targetParams": { "algorithm": "floyd-steinberg", "bitDepth": 1 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Floyd-Steinberg dithering works by conserving brightness error: whenever a 40% gray pixel is forced to round down to 0% black ink, the missing +40% brightness is pushed right (7/16) and down (3/16, 5/16, 1/16) to neighbor pixels.",
+      "prompt": "Switch between Threshold, Ordered 4×4, and Floyd-Steinberg at 1-bit.",
+      "targetParams": { "algorithm": "bayer", "bitDepth": 1 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Look at Threshold at 1-bit: rounding each pixel independently gives *lower* per-pixel error, yet destroys the gradient with jagged contour cliffs! Your retina acts as a spatial low-pass filter that prefers high-frequency noise over sharp edges.",
+      "prompt": "Tap Threshold and compare Pixel RMS Error vs Perceived Eye Error.",
+      "targetParams": { "algorithm": "threshold", "bitDepth": 1 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not just switch to Ordered 4×4 Bayer dithering everywhere? Look closely at the Ordered 4×4 ramp: periodic threshold matrices create repetitive grid cross-hatching that clashes with fine textures and causes moiré interference.",
+      "prompt": "Inspect the checkerboard patterns inside Ordered 4×4 vs organic Floyd-Steinberg grain.",
+      "targetParams": { "algorithm": "bayer", "bitDepth": 1 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Error diffusion shifts quantization noise energy from low spatial frequencies—where human contrast sensitivity peaks—into high spatial frequencies above the eye's resolution cutoff, conserving exact average luminance across every local patch.",
+      "prompt": "Compare 1-bit Floyd-Steinberg against 2-bit and 3-bit Threshold.",
+      "targetParams": { "algorithm": "floyd-steinberg", "bitDepth": 1 },
+      "dominoSteps": [
+        "Binary printers and e-ink displays only render discrete ink dots",
+        "Independent pixel rounding locks quantization error into sharp false contours",
+        "Distributing residual error to neighbors converts low-frequency bands into blue noise",
+        "Retinal spatial averaging reconstructs smooth continuous shading from 1-bit ink"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Every newspaper photograph since the 1880s, laser-printed magazine, e-ink Kindle page, retro Macintosh hypercard, and even modern 8-bit OLED audio-dithered gradient relies on error diffusion to beat bit-depth limits.",
+      "prompt": "Notice 1-bit Floyd-Steinberg achieves lower perceived error than 2-bit Threshold!",
+      "targetParams": { "algorithm": "threshold", "bitDepth": 2 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Starting from harsh 1-bit Threshold posterization, keep Ink Palette locked at 1-bit (only 2 inks!) and achieve a smooth gradient illusion with Perceived Eye Error ≤ 4.80%.",
+      "prompt": "Eliminate false contour banding at 1-bit, then Check Solution.",
+      "targetParams": { "algorithm": "threshold", "bitDepth": 1 }
+    }
+  ]
+}

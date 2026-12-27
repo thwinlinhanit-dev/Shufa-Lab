@@ -1,0 +1,88 @@
+{
+  "id": "music/just-intonation-chords",
+  "subject": "music",
+  "instrumentId": "music-just-intonation",
+  "title": "Just Intonation, Acoustic Beats & the Syntonic Comma",
+  "subtitle": "Why pure 4:5:6 chords sound glass-still—and why playing them in sequence forces your pitch to drift flat.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["harmonics", "closure-error", "trade-off"],
+  "references": [
+    {
+      "title": "Helmholtz, H. — On the Sensations of Tone (Just Intonation & Comma Drift)",
+      "url": "https://en.wikipedia.org/wiki/Syntonic_comma"
+    }
+  ],
+  "honestyNote": "Models primary overtone beating between the 5th harmonic of C4 and 4th harmonic of E4 (plus 3rd vs 2nd on G4) using steady sine partials. Real acoustic instruments also exhibit inharmonic string stiffness and room resonance.",
+  "initialParams": { "thirdCentsOffset": 0, "fifthCentsOffset": 0 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Click Audition Major Triad right now at Pure Just (0.0¢): the chord locks together like still water because C, E, and G sit in an exact 4 : 5 : 6 frequency ratio.",
+      "prompt": "Audition Pure Just (4:5:6), then tap 12-TET Piano and listen closely.",
+      "targetParams": { "thirdCentsOffset": 0, "fifthCentsOffset": 0 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Every musical note radiates integer harmonics. When E4 is tuned exactly 5/4 above C4, the 4th harmonic of E4 (4 × 5/4 = 5) matches the 5th harmonic of C4 to zero decimal places—zero beat pulses.",
+      "prompt": "Slide Major Third Offset toward +13.7¢ and watch the beat envelope ripple.",
+      "targetParams": { "thirdCentsOffset": 13.7, "fifthCentsOffset": -2.0 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "In modern 12-tone Equal Temperament (12-TET), the major third is stretched +13.7 cents sharp (400¢ vs 386.3¢). That tiny detuning causes the 5th and 4th harmonics to clash at 10.4 beats per second—audibly shimmering!",
+      "prompt": "Compare Pure (+0.0¢), 12-TET (+13.7¢), and Pythagorean (+21.5¢).",
+      "targetParams": { "thirdCentsOffset": 21.5, "fifthCentsOffset": 0 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not tune every piano to Pure Just 4:5:6 forever? Look at the 4-Cycle Pitch Drift bar below: singing or playing I → IV → ii → V → I using strictly pure ratios drops pitch by 21.5 cents (81:80, the Syntonic Comma) every cycle!",
+      "prompt": "Switch back to Pure Just and inspect the −86.0¢ cumulative drift.",
+      "targetParams": { "thirdCentsOffset": 0, "fifthCentsOffset": 0 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Because pure integer ratios of 2, 3, and 5 never multiply back to unity (3^p ≠ 2^q × 5^r), every tuning system chooses where to hide the Syntonic Comma: drift in pitch (a cappella choirs), trap it in distant keys (Meantone), or smear it uniformly (12-TET).",
+      "prompt": "Trace the comma trade-off across ensembles and keyboards.",
+      "targetParams": { "thirdCentsOffset": 13.7, "fifthCentsOffset": -2.0 },
+      "dominoSteps": [
+        "Acoustic consonance prefers simple small-integer ratios (4:5:6)",
+        "Multiplying pure 4ths and 3rds across cadences leaves an 81:80 remainder",
+        "Fixed-pitch keyboards cannot adapt dynamically like vocalists",
+        "12-TET spreads the comma across 12 keys, trading pure thirds for free modulation"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Barbershop quartets and string quartets naturally drop their major thirds −14¢ below piano tuning to lock glass-still ringing overtones, while digital pianos use Hermode Tuning to micro-shift chords in real time.",
+      "prompt": "Toggle between 12-TET and Pure Just while auditioning the triad.",
+      "targetParams": { "thirdCentsOffset": 0, "fifthCentsOffset": 0 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Starting from a harsh Pythagorean tuning (+21.5¢ sharp third, −6.0¢ fifth), tune both offsets to lock a Beatless Pure Just Triad with Major 3rd Beat ≤ 0.60 Hz and 5th Beat ≤ 0.40 Hz.",
+      "prompt": "Eliminate all overtone beating across both intervals, then Check Solution.",
+      "targetParams": { "thirdCentsOffset": 21.5, "fifthCentsOffset": -6.0 }
+    }
+  ]
+}

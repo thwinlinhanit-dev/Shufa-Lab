@@ -1,0 +1,6 @@
+{
+  "name": "Axiom Lab",
+  "description": "Free, zero-login interactive thinking lab powered by a unified 7-Beat First-Principles Lesson Engine across 8 disciplines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

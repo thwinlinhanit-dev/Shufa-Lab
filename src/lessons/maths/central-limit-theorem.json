@@ -1,0 +1,88 @@
+{
+  "id": "maths/central-limit-theorem",
+  "subject": "maths",
+  "instrumentId": "maths-central-limit",
+  "title": "The Central Limit Theorem & When Fat Tails Break It",
+  "subtitle": "Why averaging independent shocks births the bell curve—until infinite-variance black swans break 1/√n.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["conservation", "boundary-condition", "trade-off"],
+  "references": [
+    {
+      "title": "OpenStax Introductory Statistics — Ch. 7.1 The Central Limit Theorem",
+      "url": "https://openstax.org/books/introductory-statistics/pages/7-1-the-central-limit-theorem-for-sample-means-averages"
+    }
+  ],
+  "honestyNote": "Simulates 1,200 deterministic pseudo-random sample means per parameter change across shifted Uniform, Exponential(1), and scaled Cauchy distributions. Real financial returns sit between Exponential and Cauchy (power-law tails α ≈ 3).",
+  "initialParams": { "parentDist": "exponential", "sampleSizeN": 1 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Right now at n = 1, the Skewed Exponential parent distribution looks nothing like a symmetric bell curve: values pile up left of zero with a long right tail. Watch what happens when we average multiple independent samples!",
+      "prompt": "Drag Sample Averaging Size (n) from 1 up to 16 and watch the histogram morph.",
+      "targetParams": { "parentDist": "exponential", "sampleSizeN": 16 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Each independent sample nudges the average randomly; rare high outliers in one draw get cancelled by typical draws in the other n − 1 samples, shrinking standard deviation strictly as σ / √n.",
+      "prompt": "Compare Uniform Flat at n = 1 vs n = 4.",
+      "targetParams": { "parentDist": "uniform", "sampleSizeN": 4 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Why do completely opposite shapes—flat boxes, asymmetric decay curves, dice rolls—all collapse into the exact same Gaussian bell curve? Because convolution exponentially damps higher-order skewness and kurtosis cumulants!",
+      "prompt": "Test Uniform Flat and Skewed Exponential both at n = 20.",
+      "targetParams": { "parentDist": "exponential", "sampleSizeN": 20 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Click Cauchy (Fat) right now! Even averaging 36 samples fails to shrink the spike or eliminate wild > ±2.4 outliers: when variance σ² is infinite, one black-swan outlier outweighs the entire average of 35 normal days.",
+      "prompt": "Tap Cauchy (Fat) at n = 30 and check Extreme Tails (>2.4).",
+      "targetParams": { "parentDist": "cauchy", "sampleSizeN": 30 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Because spread shrinks as 1/√n rather than 1/n, cutting measurement error in half demands 4× as many samples—and cutting error 10× demands 100× the survey cost!",
+      "prompt": "Check Mean Spread (SD) at n = 4 vs n = 16 on Exponential.",
+      "targetParams": { "parentDist": "exponential", "sampleSizeN": 16 },
+      "dominoSteps": [
+        "Independent variances add linearly: Var(ΣX) = n·σ²",
+        "Dividing by n shrinks sample-mean variance to σ² / n (SD ∝ 1/√n)",
+        "Higher skewness & kurtosis decay toward zero when σ² < ∞",
+        "Halving confidence interval width always requires 4× more data"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Clinical trials, polling margins, and sensor noise averaging all lean on CLT—while 2008 mortgage models and earthquake insurers failed horribly by assuming Gaussian tails in fat-tailed markets.",
+      "prompt": "Compare Exponential n = 25 vs Cauchy n = 25.",
+      "targetParams": { "parentDist": "exponential", "sampleSizeN": 25 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Keeping Parent Distribution on Skewed Exponential, choose sample size n large enough to shrink Mean Spread (SD) ≤ 0.220 and hit Gaussian Fit ≥ 91.0%.",
+      "prompt": "Tame skewness via averaging, then Check Solution.",
+      "targetParams": { "parentDist": "exponential", "sampleSizeN": 2 }
+    }
+  ]
+}

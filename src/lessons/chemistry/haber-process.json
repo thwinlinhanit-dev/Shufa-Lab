@@ -1,0 +1,97 @@
+{
+  "id": "chemistry/haber-process",
+  "subject": "chemistry",
+  "instrumentId": "chemistry-haber-process",
+  "title": "The Haber Process: Yield vs. Speed",
+  "subtitle": "Balancing exothermic Le Chatelier equilibrium against Arrhenius reaction kinetics.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["trade-off", "feedback-loop", "boundary-condition"],
+  "references": [
+    {
+      "title": "OpenStax Chemistry 2e — Shifting Equilibria: Le Chatelier's Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    }
+  ],
+  "honestyNote": "Ideal-gas fugacity corrections, catalyst surface poisoning, and multi-bed quench heat exchangers are omitted. Net output is modeled as equilibrium fraction multiplied by normalized Arrhenius approach rate.",
+  "initialParams": {
+    "temperatureC": 450,
+    "pressureAtm": 200,
+    "catalystOn": true,
+    "removeAmmonia": true
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Synthetic ammonia feeds roughly half the human population. Look at the split graph: blue Equilibrium Yield falls as temperature rises, while amber Reaction Rate shoots up—creating a sharp peak in green Net Output.",
+      "prompt": "Sweep Temperature from 250°C to 600°C to locate the peak.",
+      "targetParams": { "temperatureC": 450, "pressureAtm": 200, "catalystOn": true, "removeAmmonia": true }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Four gas molecules (N₂ + 3H₂) compress into two (2NH₃), releasing heat. High pressure favors the denser product side, while cooling favors the exothermic forward reaction.",
+      "prompt": "Raise pressure toward 300 atm and observe the blue equilibrium curve lift.",
+      "targetParams": { "pressureAtm": 300, "temperatureC": 450 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Nitrogen gas is locked by a stubborn triple bond. Without an iron catalyst, molecules lack enough thermal energy to cross the activation barrier below 600°C.",
+      "prompt": "Toggle the Iron Catalyst OFF to see why kinetics stall.",
+      "targetParams": { "catalystOn": false, "temperatureC": 450 },
+      "actions": [
+        { "label": "Remove Iron Catalyst", "variant": "warn", "setParams": { "catalystOn": false } },
+        { "label": "Restore Iron Catalyst", "variant": "good", "setParams": { "catalystOn": true } }
+      ]
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not run the reactor cold at 220°C where equilibrium yield is near 95%? Because at 220°C the reaction rate drops to a crawl—you would wait months for a single batch.",
+      "prompt": "Test 220°C to see 95%+ theoretical yield produce almost zero net output.",
+      "targetParams": { "temperatureC": 220, "catalystOn": true, "pressureAtm": 200 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Because single-pass yield is incomplete, engineers condense liquid ammonia out of the gas loop and recycle unreacted N₂ and H₂—pulling equilibrium forward continuously.",
+      "prompt": "Follow the continuous condensation loop.",
+      "targetParams": { "temperatureC": 440, "pressureAtm": 220, "catalystOn": true, "removeAmmonia": true },
+      "dominoSteps": [
+        "Cool exit gas to liquefy NH₃ product",
+        "Liquid NH₃ drops out of gas phase",
+        "Le Chatelier pulls N₂ + 3H₂ forward",
+        "Unreacted gas recycles for >97% total yield"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Industrial plants settle around 400–450°C and ~200 atm with promoted iron catalysts—trading theoretical yield for fast throughput and manageable steel compressor walls.",
+      "prompt": "Inspect the classic 445°C / 200 atm industrial sweet spot.",
+      "targetParams": { "temperatureC": 445, "pressureAtm": 200, "catalystOn": true, "removeAmmonia": true }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Achieve Net NH₃ Output ≥ 54.0% while keeping Energy Cost Index ≤ 56.0 units!",
+      "prompt": "Balance Temperature, Pressure, Catalyst, and Purge, then Check Solution.",
+      "targetParams": { "temperatureC": 580, "pressureAtm": 340, "catalystOn": false, "removeAmmonia": false }
+    }
+  ]
+}

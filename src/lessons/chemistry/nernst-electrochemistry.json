@@ -1,0 +1,88 @@
+{
+  "id": "chemistry/nernst-electrochemistry",
+  "subject": "chemistry",
+  "instrumentId": "chemistry-nernst-cell",
+  "title": "Galvanic Cells & the Nernst Equation",
+  "subtitle": "How batteries lose voltage as they discharge—and how pure concentration gradients generate electricity.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["log-scale", "pressure-flow", "boundary-condition"],
+  "references": [
+    {
+      "title": "OpenStax Chemistry 2e — 17.4 Potential, Free Energy, and Equilibrium (Nernst)",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium"
+    }
+  ],
+  "honestyNote": "Uses ideal molar concentrations in place of ionic activities and ignores salt-bridge liquid junction potentials or internal Ohmic cell resistance (IR drop under load).",
+  "initialParams": { "cellMode": "daniell", "anodeLogM": 0, "cathodeLogM": 0, "temperatureK": 298.15 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A Daniell cell reads +1.100 V only at standard 1 M concentrations (Q = 1). As the battery runs, zinc ions pile up at the anode and copper ions deplete at the cathode—tilting Q upward and dragging voltage down.",
+      "prompt": "Raise Anode [Zn²⁺] and lower Cathode [Cu²⁺] to watch voltage sag below 1.10 V.",
+      "targetParams": { "cellMode": "daniell", "anodeLogM": 0, "cathodeLogM": 0, "temperatureK": 298.15 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Because ΔG depends on the natural logarithm of Q, every 10-fold change in the concentration ratio shifts a 2-electron cell linearly by −29.6 mV at room temperature.",
+      "prompt": "Check the straight blue diagonal line across 8 orders of magnitude of Q.",
+      "targetParams": { "cellMode": "daniell", "anodeLogM": -2.0, "cathodeLogM": 0, "temperatureK": 298.15 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Switch to Concentration Cell—same copper metal on both sides, so standard potential E° is literally zero! Yet diluting one beaker still drives spontaneous voltage purely from mixing entropy.",
+      "prompt": "Toggle Conc. Cell with dilute anode (10⁻³ M) vs concentrated cathode (1 M).",
+      "targetParams": { "cellMode": "concentration", "anodeLogM": -3.0, "cathodeLogM": 0, "temperatureK": 298.15 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not build grid power batteries solely out of salt-water concentration cells? Even a massive 1,000-to-1 dilution delivers less than 0.09 V—because the logarithm compresses huge ratios into millivolts!",
+      "prompt": "Note how 1,000× ratio yields only +0.089 V instead of hundreds of volts.",
+      "targetParams": { "cellMode": "concentration", "anodeLogM": -3.0, "cathodeLogM": 0, "temperatureK": 298.15 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Whenever oxygen or ions drop unevenly beneath paint scratches or ship bolts, microscopic concentration cells form across identical steel—driving silent pitting corrosion beneath seemingly intact metal.",
+      "prompt": "Trace the differential-aeration rust cascade.",
+      "targetParams": { "cellMode": "concentration", "anodeLogM": -2.5, "cathodeLogM": 0, "temperatureK": 310 },
+      "dominoSteps": [
+        "Stagnant water under bolt starves oxygen/ions relative to exposed steel",
+        "Identical metal pieces form a nonzero concentration cell (Q < 1)",
+        "Starved zone turns anodic and dissolves rapidly into solution",
+        "Deep hidden pits tunnel under paint before surface rust appears"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Glass pH electrodes, automotive zirconia O₂ exhaust sensors, and biological resting neuron potentials (−70 mV across K⁺ gradients!) all convert concentration logarithms directly into measurable voltage.",
+      "prompt": "Compare 273 K vs 345 K to see thermal energy steepen the Nernst slope.",
+      "targetParams": { "cellMode": "concentration", "anodeLogM": -3.0, "cathodeLogM": 0, "temperatureK": 345 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Switch to Concentration Cell (E° = 0.00 V) and create a steep enough ion gradient (and/or temperature) to generate at least +0.080 V purely from entropy.",
+      "prompt": "Build a ≥ +0.080 V concentration cell, then Check Solution.",
+      "targetParams": { "cellMode": "concentration", "anodeLogM": -1.0, "cathodeLogM": 0, "temperatureK": 298.15 }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "music/overtone-series-timbre",
+  "subject": "music",
+  "instrumentId": "music-overtone-timbre",
+  "title": "Overtone Series, Timbre & the Missing Fundamental",
+  "subtitle": "Why a clarinet sounds hollow, a violin sounds bright, and tiny phone speakers fake bass.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["harmonics", "conservation", "trade-off"],
+  "references": [
+    {
+      "title": "OpenStax University Physics Vol. 1 — 17.4 Normal Modes of a Standing Sound Wave",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/17-4-normal-modes-of-a-standing-sound-wave"
+    }
+  ],
+  "honestyNote": "Truncates Fourier synthesis at 6 exact integer harmonics with zero phase shift and static amplitudes. Real acoustic instruments feature slight inharmonicity, breath/bow noise transients, and body formant resonances that shape attack and timbre dynamically.",
+  "initialParams": { "fundamentalHz": 220, "h1": 1, "h2": 0.5, "h3": 0.33, "h4": 0.25, "h5": 0.2, "h6": 0.16 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A pure sine wave sounds sterile like a dial tone. Real instruments stack integer multiples—overtones at 2f₀, 3f₀, 4f₀—whose relative strengths give every voice and horn its unmistakable color.",
+      "prompt": "Click Audition Tone and switch between Sine and Sawtooth presets.",
+      "targetParams": { "fundamentalHz": 220, "h1": 1, "h2": 0.5, "h3": 0.33, "h4": 0.25, "h5": 0.2, "h6": 0.16 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Fourier's theorem states that any periodic wave decomposes into sine harmonics. A closed cylindrical pipe like a clarinet physically suppresses even harmonics, leaving only odd bars H1, H3, H5.",
+      "prompt": "Tap Clarinet (Odd) and hear the hollow woody shift immediately.",
+      "targetParams": { "fundamentalHz": 220, "h1": 1, "h2": 0, "h3": 0.33, "h4": 0, "h5": 0.2, "h6": 0 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Because every overtone repeats synchronously inside the fundamental period 1/f₀, the summed wave keeps repeating at f₀—so the ear merges the entire stack into ONE pitch while reading its brightness from the spectral centroid.",
+      "prompt": "Compare brightness (spectral centroid) between Sine (1.0×) and Sawtooth (2.4×).",
+      "targetParams": { "fundamentalHz": 220, "h1": 1, "h2": 0, "h3": 0, "h4": 0, "h5": 0, "h6": 0 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not assume removing H1 makes the note jump up an octave? Delete H1 while keeping H2–H6 loud: the spacing between 440, 660, and 880 Hz still equals 220 Hz, tricking your brain into hearing 220 Hz anyway!",
+      "prompt": "Tap No Fundamental and Audition Tone—notice the pitch stays at A3 (220 Hz).",
+      "targetParams": { "fundamentalHz": 220, "h1": 0, "h2": 0.7, "h3": 0.65, "h4": 0.5, "h5": 0.35, "h6": 0.25 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Audio engineers exploit the missing fundamental daily: psychoacoustic bass enhancers synthesize upper harmonics of deep sub-bass notes so tiny phone and laptop speakers deliver convincing bass without moving huge air volumes.",
+      "prompt": "Trace the psychoacoustic bass chain.",
+      "targetParams": { "fundamentalHz": 220, "h1": 0, "h2": 0.8, "h3": 0.7, "h4": 0.5, "h5": 0.3, "h6": 0.2 },
+      "dominoSteps": [
+        "Tiny speaker cone cannot displace enough air below 120 Hz",
+        "DSP strips sub-fundamental and adds harmonics 2f₀, 3f₀, 4f₀",
+        "Combined waveform envelope still repeats at exact period 1/f₀",
+        "Auditory cortex infers the missing bass fundamental perceptually"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "MP3/AAC compression, analog subtractive synthesizers, speech vowel recognition (formants), and pipe-organ mixture stops all sculpt the overtone series rather than storing raw oscillating air pressure.",
+      "prompt": "Explore a rich Sawtooth balance across all 6 harmonics.",
+      "targetParams": { "fundamentalHz": 220, "h1": 1, "h2": 0.5, "h3": 0.33, "h4": 0.25, "h5": 0.2, "h6": 0.16 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Engineer a Missing Fundamental illusion—mute H1 (≤ 5%), push H2 ≥ 45%, H3 ≥ 45%, H4 ≥ 35%, and keep spectral centroid ≥ 2.80×.",
+      "prompt": "Sculpt the phantom fundamental spectrum, then Check Solution.",
+      "targetParams": { "fundamentalHz": 220, "h1": 1, "h2": 0.2, "h3": 0.15, "h4": 0.1, "h5": 0.05, "h6": 0 }
+    }
+  ]
+}

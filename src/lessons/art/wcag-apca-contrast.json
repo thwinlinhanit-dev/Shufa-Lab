@@ -1,0 +1,88 @@
+{
+  "id": "art/wcag-apca-contrast",
+  "subject": "art",
+  "instrumentId": "art-wcag-contrast",
+  "title": "Perceptual Luminance, WCAG Ratios & APCA Contrast",
+  "subtitle": "Why yellow vanishes on white, pure blue vanishes on black, and gamma 2.4 nonlinearly compresses mid-tones.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["log-scale", "trade-off", "boundary-condition"],
+  "references": [
+    {
+      "title": "W3C WCAG 2.1 Understanding Contrast (Minimum & Enhanced) & APCA",
+      "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-enhanced.html"
+    }
+  ],
+  "honestyNote": "Applies exact IEC 61966-2-1 sRGB gamma decoding, ITU-R BT.709 relative luminance weights, WCAG 2.1 ratio, and W3C APCA Lc perceptual scaling. Real physical viewing legibility also depends on font stroke weight, glare, and display subpixel rendering.",
+  "initialParams": { "bgLightnessPct": 86, "fgLightnessPct": 55, "fgSaturationPct": 85, "fgHueDeg": 48, "fontSizePx": 15 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Look at the vivid gold-yellow text on light gray above: both hue and saturation scream 'colorful!'—yet WCAG Ratio collapses below 1.9:1, nearly unreadable! Chromatic saturation cannot substitute for true luminance separation.",
+      "prompt": "Try dragging Text Lightness downward from 55% toward 16%.",
+      "targetParams": { "bgLightnessPct": 86, "fgLightnessPct": 55, "fgSaturationPct": 85, "fgHueDeg": 48, "fontSizePx": 15 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Every RGB pixel is first un-gamma'd (^2.4) to physical light photons, then weighted by human cone sensitivity: Y = 0.2126 R + 0.7152 G + 0.0722 B. Notice green dominates 71.5% of perceived brightness!",
+      "prompt": "Slide Ink Hue from 48° (Yellow) to 240° (Pure Blue) at 50% Lightness and watch Ink Text Y drop.",
+      "targetParams": { "bgLightnessPct": 86, "fgLightnessPct": 50, "fgSaturationPct": 90, "fgHueDeg": 240, "fontSizePx": 15 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Because HSL lightness = 50% gets exponentiated by ~2.4 on screens, mid-gray 50% emits only ~21% linear photons! Meanwhile APCA contrast adjusts polarity: white-on-dark needs slightly wider luminance margins than dark-on-white.",
+      "prompt": "Compare dark-on-light (BG 86 / FG 12) vs light-on-dark (BG 12 / FG 86).",
+      "targetParams": { "bgLightnessPct": 12, "fgLightnessPct": 86, "fgSaturationPct": 10, "fgHueDeg": 220, "fontSizePx": 15 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not set pure #000000 black text on glaring #FFFFFF white everywhere, or neon blue on #000000? Extreme 21:1 white glare fatigues astigmatic eyes (halation blur), while saturated #0000FF blue on black hits only 2.4:1!",
+      "prompt": "Test BG 4% (near black) + Blue Hue 240° at FG 50% Lightness.",
+      "targetParams": { "bgLightnessPct": 4, "fgLightnessPct": 50, "fgSaturationPct": 95, "fgHueDeg": 240, "fontSizePx": 15 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Because yellow (R+G) carries 92.8% of white light while pure blue carries only 7.2%, brand palettes force an inescapable design trade-off: bright amber/cyan accents work as large headlines or fills—never fine 12 px body copy on white!",
+      "prompt": "Adjust Body Font Size from 15 px to 22 px and watch AA Large thresholds.",
+      "targetParams": { "bgLightnessPct": 86, "fgLightnessPct": 34, "fgSaturationPct": 65, "fgHueDeg": 210, "fontSizePx": 22 },
+      "dominoSteps": [
+        "Human photopic luminance responds 10× more to green than blue",
+        "sRGB gamma 2.4 compresses perceptual midtones down to ~21% physical light",
+        "Yellow ink on white lacks luminance delta; blue ink on black lacks photon flux",
+        "Accessible design separates brand hue accents from AAA structural typography"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Legal accessibility standards (ADA, EN 301 549, WCAG 2.1 AA 4.5:1 / AAA 7:1) and next-gen APCA typography tools audit every interface color pair—replacing fragile gray-on-gray aesthetic trends with crisp hierarchy.",
+      "prompt": "Craft a warm charcoal-on-slate card with WCAG AAA contrast.",
+      "targetParams": { "bgLightnessPct": 82, "fgLightnessPct": 10, "fgSaturationPct": 15, "fgHueDeg": 220, "fontSizePx": 15 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Keeping Surface Lightness inside a tinted 14%–86% band (no blinding pure white or void black), tune ink lightness and color to hit WCAG AAA (Ratio ≥ 7.00:1) AND APCA |Lc| ≥ 75.",
+      "prompt": "Fix the failing yellow-on-slate card into AAA readability, then Check Solution.",
+      "targetParams": { "bgLightnessPct": 86, "fgLightnessPct": 55, "fgSaturationPct": 85, "fgHueDeg": 48, "fontSizePx": 15 }
+    }
+  ]
+}

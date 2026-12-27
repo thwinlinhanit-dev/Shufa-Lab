@@ -1,0 +1,88 @@
+{
+  "id": "art/perspective-vanishing-points",
+  "subject": "art",
+  "instrumentId": "art-perspective-vp",
+  "title": "Linear Perspective, Vanishing Points & Lens Distortion",
+  "subtitle": "Why ultra-wide cameras pull vanishing points inside the frame and stretch every corner.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["boundary-condition", "trade-off", "conservation"],
+  "references": [
+    {
+      "title": "Wikipedia / Architectural Drafting — Perspective (Graphical) & Cone of Vision",
+      "url": "https://en.wikipedia.org/wiki/Perspective_(graphical)"
+    }
+  ],
+  "honestyNote": "Uses an ideal rectilinear pinhole camera projection without barrel/pincushion lens aberrations or three-point vertical tilt. Real cameras also introduce optical distortion and depth-of-field blur.",
+  "initialParams": { "fovDeg": 52, "yawDeg": 32, "eyeHeightM": 1.7 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Parallel edges receding from your eye appear to converge onto a single horizon line at your exact eye level. Rotate the cube and watch its blue and amber edge sets migrate to separate vanishing points.",
+      "prompt": "Toggle between 1-Point and 50mm 2-Pt presets to see VP1 and VP2 appear.",
+      "targetParams": { "fovDeg": 52, "yawDeg": 32, "eyeHeightM": 1.7 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Raise or lower Eye Height and the roof flips into view or vanishes behind the walls. Anything above your horizon line tilts down toward it; anything below tilts up.",
+      "prompt": "Drag Eye Height from 0.6 m (worm's eye) to 4.0 m (bird's eye).",
+      "targetParams": { "fovDeg": 52, "yawDeg": 32, "eyeHeightM": 3.8 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "The pinhole equation projects world width x divided by depth z. When you stand far away with a narrow 50 mm FOV, front and back depths share nearly the same z ratio—preserving dignified architectural proportions.",
+      "prompt": "Inspect the gentle edge stretch near 50 mm (52° FOV).",
+      "targetParams": { "fovDeg": 42, "yawDeg": 32, "eyeHeightM": 1.7 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not shoot everything ultra-wide to squeeze more room in? Cranking FOV past 90° pulls both vanishing points directly inside the frame—magnifying corners unnaturally and making rectangles flare like wedges.",
+      "prompt": "Tap 16mm Ultra-Wide (102° FOV) and inspect both vanishing points crowding in.",
+      "targetParams": { "fovDeg": 102, "yawDeg": 32, "eyeHeightM": 1.2 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Renaissance painters explicitly kept drawings within a 45°–60° cone of vision—the exact same geometric rule cinematographers use today with 'dolly zooms' to create vertigo while keeping a subject the same size.",
+      "prompt": "Trace how camera distance alters perceived space.",
+      "targetParams": { "fovDeg": 88, "yawDeg": 32, "eyeHeightM": 1.7 },
+      "dominoSteps": [
+        "Wider FOV requires stepping closer to keep the building the same height",
+        "Ratio of back-wall distance to front-wall distance spikes sharply",
+        "Vanishing points collapse inward toward the edges of the cube",
+        "Corners flare aggressively and straight objects look warped"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Real-estate photographers, industrial designers, 3D game engines, and comic illustrators all balance focal length and horizon height to guide visual hierarchy without distracting warping.",
+      "prompt": "Compare natural 50mm 2-Pt against dramatic 1-Point symmetry.",
+      "targetParams": { "fovDeg": 52, "yawDeg": 0, "eyeHeightM": 1.7 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Frame an undistorted natural architectural shot—balanced 2-point yaw (24°–42°), natural lens FOV (40°–62°), and human eye height (1.4–2.1 m).",
+      "prompt": "Correct the distorted ultra-wide frame, then Check Solution.",
+      "targetParams": { "fovDeg": 98, "yawDeg": 12, "eyeHeightM": 0.9 }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "cs/gates-and-complexity",
+  "subject": "cs",
+  "instrumentId": "cs-gates-and-complexity",
+  "title": "Universal NAND Gates & Algorithmic Scaling",
+  "subtitle": "From a 5-gate binary adder to why a broken hash function collapses O(1) into O(n).",
+  "estimatedMinutes": 5,
+  "mentalModels": ["boundary-condition", "trade-off", "log-scale", "feedback-loop"],
+  "references": [
+    {
+      "title": "Nisan & Schocken, The Elements of Computing Systems (NAND to Tetris)"
+    },
+    {
+      "title": "OpenStax Introduction to Computer Science — Algorithms & Complexity",
+      "url": "https://openstax.org/subjects/computer-science"
+    }
+  ],
+  "honestyNote": "Logic gates evaluate instantaneously without physical propagation delay or fan-out capacitance. Big-O operation counts omit CPU L1/L2 cache locality, branch prediction, and constant-factor SIMD costs that often let small O(n) arrays beat pointer-heavy O(log n) trees.",
+  "initialParams": {
+    "activeTab": "gates",
+    "inputA": false,
+    "inputB": true,
+    "g1": "AND",
+    "g2": "OR",
+    "g3": "OR",
+    "g4": "XOR",
+    "g5": "AND",
+    "circuitMode": "nand_topology",
+    "nItems": 1000,
+    "brokenHash": false
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Every digital processor reduces arithmetic to voltage switches. Toggle Inputs A and B on the breadboard: a Half-Adder adds two bits into a Sum bit and a Carry bit.",
+      "prompt": "Toggle Input A and B to observe the live truth table.",
+      "targetParams": { "activeTab": "gates", "inputA": true, "inputB": true }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Hardware scales vertically into chips, while algorithms scale horizontally with input size n. Compare O(1) hash lookup and O(log n) binary search against O(n²) bubble sort at n = 100,000.",
+      "prompt": "Switch to Big-O Race and sweep n up to 100,000 items.",
+      "targetParams": { "activeTab": "bigo", "nItems": 100000, "brokenHash": false },
+      "actions": [
+        { "label": "View Big-O Race (n=100k)", "variant": "primary", "setParams": { "activeTab": "bigo", "nItems": 100000 } }
+      ]
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Logarithmic halving turns 100,000 comparisons into just 17 steps, while a hash function computes the target memory slot in 1 step—assuming keys distribute evenly.",
+      "prompt": "Inspect binary search vs linear scan operations.",
+      "targetParams": { "activeTab": "bigo", "nItems": 50000, "brokenHash": false }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not assume hash tables are always O(1)? If a flawed hash function maps every key to the same bucket, collisions turn constant-time lookup into an O(n) linear chain.",
+      "prompt": "Click 'Break Hash Function' to watch O(1) collapse into O(n).",
+      "targetParams": { "activeTab": "bigo", "nItems": 100000, "brokenHash": true },
+      "actions": [
+        { "label": "Break Hash Function", "variant": "warn", "setParams": { "activeTab": "bigo", "brokenHash": true } },
+        { "label": "Repair Hash", "variant": "good", "setParams": { "activeTab": "bigo", "brokenHash": false } }
+      ]
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Caching speeds up reads with O(1) lookups—but introduces a second-order trap: stale invalidation. One missed cache purge causes writes to diverge from what users read.",
+      "prompt": "Follow the caching vs. correctness domino cascade.",
+      "targetParams": { "activeTab": "bigo", "nItems": 100000, "brokenHash": false },
+      "dominoSteps": [
+        "Add O(1) read cache in front of slow O(n) database",
+        "Latency drops 100× under heavy read traffic",
+        "Database update misses cache invalidation TTL",
+        "Users read stale state and make conflicting writes"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Silicon engineers minimize gate variety by building entire ALUs from NAND primitives, while backend engineers defend hash tables against collision DoS attacks using randomized salts.",
+      "prompt": "Return to the Logic-Gate Breadboard for hardware synthesis.",
+      "targetParams": { "activeTab": "gates" }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Construct a working binary Half-Adder (matching all 4 Sum & Carry truth-table rows) using NAND gates ONLY across slots G1 through G5.",
+      "prompt": "Configure G1–G5 to build a NAND-only Half-Adder, then click Check Solution.",
+      "targetParams": { "activeTab": "gates", "g1": "AND", "g2": "OR", "g3": "OR", "g4": "XOR", "g5": "AND" }
+    }
+  ]
+}

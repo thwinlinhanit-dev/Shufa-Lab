@@ -1,0 +1,88 @@
+{
+  "id": "physics/carnot-heat-engine",
+  "subject": "physics",
+  "instrumentId": "physics-carnot-engine",
+  "title": "Carnot Cycles, Entropy & the Efficiency Ceiling",
+  "subtitle": "Why even a frictionless engine must dump waste heat into a cold sink—and how ΔT governs turbine output.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["conservation", "trade-off", "boundary-condition"],
+  "references": [
+    {
+      "title": "OpenStax University Physics Vol. 2 — Ch. 4.5 Carnot Cycle & Second Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/4-5-carnots-perfect-heat-engine-the-second-law-of-thermodynamics-restated"
+    }
+  ],
+  "honestyNote": "Models a reversible ideal-gas Carnot P-V cycle scaled by fractional irreversibility loss. Real steam Rankine and Brayton gas turbines run non-isothermal heat addition, phase changes, and blade cooling bleeds.",
+  "initialParams": { "hotTempK": 800, "coldTempK": 300, "heatInputKJ": 350, "irreversibilityPct": 15 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A heat engine takes thermal energy QH from a hot furnace, extracts mechanical work inside the P–V loop, and rejects the remainder QC into a cold sink. Even zero friction leaves massive waste heat.",
+      "prompt": "Drag Hot Reservoir (TH) from 500 K up to 1000 K and watch the work bar grow.",
+      "targetParams": { "hotTempK": 900, "coldTempK": 300, "heatInputKJ": 350, "irreversibilityPct": 0 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Every joule entering at TH brings entropy ΔS = QH/TH. To complete a cycle without melting, the gas must export at least that same entropy out to TC, costing minimum waste heat QC = TC·ΔS.",
+      "prompt": "Set Irreversibility to 0% and verify Carnot Ceiling ηC = 1 − TC/TH.",
+      "targetParams": { "hotTempK": 600, "coldTempK": 300, "heatInputKJ": 300, "irreversibilityPct": 0 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Because ηC = 1 − TC/TH depends solely on the absolute Kelvin ratio, cooling the cold sink by 50 K boosts efficiency more than raising the hot furnace by 50 K!",
+      "prompt": "Compare cold-sink drop (300 K → 250 K) against furnace boost.",
+      "targetParams": { "hotTempK": 800, "coldTempK": 250, "heatInputKJ": 350, "irreversibilityPct": 0 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not crank TH to 2,500 K or refrigerate TC down to 50 K? Metallurgical creep melts turbine blades above ~950–1,400 K, while chilling TC below ambient 290 K consumes more electricity than the extra work gained!",
+      "prompt": "Raise Friction / Irreversibility to 40% and watch ΔS_univ surge.",
+      "targetParams": { "hotTempK": 900, "coldTempK": 300, "heatInputKJ": 350, "irreversibilityPct": 40 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Running an engine rapidly requires steep temperature drops across heat exchangers—creating irreversible entropy (+ΔS_univ) that slashes actual efficiency far below Carnot's infinitely slow theoretical limit.",
+      "prompt": "Trace the power-vs-efficiency Curzon-Ahlborn engineering compromise.",
+      "targetParams": { "hotTempK": 900, "coldTempK": 300, "heatInputKJ": 400, "irreversibilityPct": 20 },
+      "dominoSteps": [
+        "Infinitely slow reversible heat flow has zero ΔS generation (Carnot peak η)",
+        "Zero-time-step cycle yields zero watts of real mechanical power",
+        "Driving fast heat flux demands finite ΔT gaps across walls",
+        "Irreversible entropy production cuts practical power plants to ~60–75% of Carnot"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Combined-cycle natural gas plants stack a 1,600 K gas turbine over a 850 K steam turbine, pushing ΔT wide enough to achieve ~62% real efficiency—and District Heating reuses QC to warm buildings instead of rivers.",
+      "prompt": "Tune heat input and irreversibility to see work output climb past 220 kJ.",
+      "targetParams": { "hotTempK": 920, "coldTempK": 295, "heatInputKJ": 420, "irreversibilityPct": 12 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Within a realistic 950 K turbine alloy ceiling and ≥ 290 K river cooling sink, tune your cycle to deliver Net Work ≥ 220 kJ at Actual Efficiency ≥ 52.0%.",
+      "prompt": "Overcome friction losses without breaking thermal bounds, then Check Solution.",
+      "targetParams": { "hotTempK": 700, "coldTempK": 320, "heatInputKJ": 250, "irreversibilityPct": 38 }
+    }
+  ]
+}

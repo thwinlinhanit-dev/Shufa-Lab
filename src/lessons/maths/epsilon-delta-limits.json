@@ -1,0 +1,92 @@
+{
+  "id": "maths/epsilon-delta-limits",
+  "subject": "maths",
+  "instrumentId": "maths-epsilon-delta",
+  "title": "Precise Limits & the Epsilon-Delta Game",
+  "subtitle": "How mathematicians turn 'arbitrarily close' into an airtight, unbreakable proof.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["boundary-condition", "trade-off", "closure-error"],
+  "references": [
+    {
+      "title": "OpenStax Calculus Vol. 1 — 2.5 The Precise Definition of a Limit",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit"
+    }
+  ],
+  "honestyNote": "Verifies 200 dense sample points inside the punctured neighborhood 0 < |x − a| < δ rather than a symbolic universal quantifier proof. Because the selected polynomials/rational functions are strictly monotonic near a, dense endpoint sampling agrees closely with analytic bounds.",
+  "initialParams": {
+    "funcId": "quadratic",
+    "epsilon": 0.8,
+    "delta": 0.28
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A limit asks: if an adversary draws a tight horizontal target band ±ε around L, can you always draw a vertical window ±δ around a so that every curve point inside your window lands inside theirs?",
+      "prompt": "Shrink δ until zero red escaping points spill outside the green ε-band.",
+      "targetParams": { "funcId": "quadratic", "epsilon": 0.8, "delta": 0.28 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "The game runs backward: ε comes first, δ responds second. If a curve keeps every punctured-neighborhood point inside the box for every tiny positive ε, the limit is rigorously proved.",
+      "prompt": "Halve ε to 0.40 and find the tighter δ required to keep 0 escapes.",
+      "targetParams": { "funcId": "quadratic", "epsilon": 0.4, "delta": 0.14 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Why not just plug x = a into f(x)? Switch to the Removable Hole (x² − 4)/(x − 2) at a = 2: f(2) divides by zero, yet the limit is cleanly 4 because 0 < |x − a| excludes the hole itself.",
+      "prompt": "Inspect the open ring at (2, 4) where the curve is undefined yet the limit holds.",
+      "targetParams": { "funcId": "hole", "epsilon": 0.5, "delta": 0.35 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not guess δ = ε every time? On the steep cubic x³ − x + 1 at a = 1.5, the local slope is 5.75—so choosing δ = ε lets over half the window burst violently outside the target box.",
+      "prompt": "Try ε = 0.25 and δ = 0.25 on Steep Cubic to watch crimson escapes spill out.",
+      "targetParams": { "funcId": "cubic", "epsilon": 0.25, "delta": 0.25 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "That exact ε–δ logic powers engineering tolerance stacks, numerical ODE convergence proofs, and floating-point stability bounds: tighter output tolerance forces exponentially tighter input control when local slope is steep.",
+      "prompt": "Trace the sensitivity amplification chain.",
+      "targetParams": { "funcId": "cubic", "epsilon": 0.2, "delta": 0.08 },
+      "dominoSteps": [
+        "Steep local slope f′(a) acts as an error amplifier",
+        "Halving output tolerance ε shrinks max safe δ by ε / |f′(a)|",
+        "Asymmetric curvature makes one side escape before the other",
+        "Analysts bound the worst-case edge strictly to guarantee zero escapes"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Aerospace control loops, optical lens grinding, and formal software verification all translate human phrases like 'safe accuracy' into ε–δ contracts: guarantee output error < ε whenever sensor noise stays < δ.",
+      "prompt": "Test a safe tolerance on Smooth Quadratic (ε = 0.40, δ = 0.08).",
+      "targetParams": { "funcId": "quadratic", "epsilon": 0.4, "delta": 0.08 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: On Steep Cubic (x³ − x + 1) with adversary ε = 0.25, choose a positive non-trivial window δ ≥ 0.015 so zero out of 200 samples escape the green band.",
+      "prompt": "Shrink δ until the verifier shows PASS, then click Check Solution.",
+      "targetParams": { "funcId": "cubic", "epsilon": 0.25, "delta": 0.16 }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "music/nyquist-aliasing-sampling",
+  "subject": "music",
+  "instrumentId": "music-nyquist-aliasing",
+  "title": "Nyquist Sampling Theorem, Aliasing & Foldback",
+  "subtitle": "Why spinning helicopter blades look frozen on video—and why undersampled treble turns into fake bass notes.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["boundary-condition", "harmonics", "closure-error"],
+  "references": [
+    {
+      "title": "Shannon, C. E. (1949) — Communication in the Presence of Noise (Sampling Theorem)",
+      "url": "https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem"
+    }
+  ],
+  "honestyNote": "Visualizes ideal impulse sampling of a single pure sinusoid plus a 4th-order Butterworth anti-aliasing filter. Real ADCs also introduce quantization noise floor, clock jitter, and sigma-delta oversampling.",
+  "initialParams": { "signalFreqHz": 1800, "sampleRateHz": 2200, "antiAliasFilter": false },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Click Audition True (1800 Hz) and then Audition Sampled (400 Hz)! When a 2,200 Hz microphone captures an 1,800 Hz whistle, those gold sample dots trace out an unmistakable 400 Hz phantom note!",
+      "prompt": "Compare the dashed 1,800 Hz wave with the red 400 Hz curve fitting the same gold dots.",
+      "targetParams": { "signalFreqHz": 1800, "sampleRateHz": 2200, "antiAliasFilter": false }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Two completely different frequencies can hit the exact same height at every sample tick: f_alias = |f − round(f / fs) × fs|. At fs = 2,200 Hz, 1,800 Hz folds symmetrically around Nyquist (1,100 Hz) straight down to 400 Hz!",
+      "prompt": "Sweep Sample Rate upward from 2,200 to 4,400 Hz and watch the alias disappear at 3,600 Hz.",
+      "targetParams": { "signalFreqHz": 1800, "sampleRateHz": 4000, "antiAliasFilter": false }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Shannon & Nyquist proved you must take strictly MORE than 2 samples per wave period (fs > 2·fmax) to capture direction of oscillation uniquely. Cross below 2× and high notes disguise themselves as low aliases.",
+      "prompt": "Test f = 2,200 Hz at fs = 2,200 Hz: DC freeze (0 Hz alias)!",
+      "targetParams": { "signalFreqHz": 2200, "sampleRateHz": 2200, "antiAliasFilter": false }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not just remove ultrasonic aliasing in software AFTER recording? Look at the gold dots at 1,800 Hz / fs 2,200 Hz: once digitized, those dots are 100% identical to a genuine 400 Hz instrument—no DSP on earth can tell them apart!",
+      "prompt": "Toggle Analog Anti-Alias LPF ON at fs = 2,200 Hz to block the high tone BEFORE sampling.",
+      "targetParams": { "signalFreqHz": 1800, "sampleRateHz": 2200, "antiAliasFilter": true }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Because analog anti-aliasing filters cannot be infinitely steep, engineers sample at fs = 44.1 or 48 kHz for 20 kHz hearing—buying a 2–4 kHz transition guard band where real filters crush ultrasonic energy without dulling audible treble.",
+      "prompt": "Compare Clean Oversample (4.8k) with Anti-Alias LPF ON vs right at 3,700 Hz.",
+      "targetParams": { "signalFreqHz": 1800, "sampleRateHz": 4800, "antiAliasFilter": true },
+      "dominoSteps": [
+        "Sampling multiplies an analog spectrum into infinite copies spaced by fs",
+        "Any energy above fs/2 folds mirror-like back inside the audible band",
+        "Post-ADC software cannot separate folded aliases from genuine bass notes",
+        "Oversampling headroom lets physical analog filters stop aliasing cleanly"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Stroboscopic wagon-wheel illusions in cinema, moiré ripples on fine herringbone shirts in digital cameras, and brutal digital-synth aliasing distortion all obey the exact same fs/2 Nyquist boundary.",
+      "prompt": "Sweep Signal Frequency up past 3,000 Hz while holding fs = 3,200 Hz.",
+      "targetParams": { "signalFreqHz": 2900, "sampleRateHz": 3200, "antiAliasFilter": false }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Keeping Signal Frequency locked at 1,800 Hz, raise Sample Rate cleanly past the Nyquist threshold to guarantee zero aliasing and at least a +400 Hz guard band above 1,800 Hz.",
+      "prompt": "Eliminate the 400 Hz alias foldback with proper oversampling, then Check Solution.",
+      "targetParams": { "signalFreqHz": 1800, "sampleRateHz": 2200, "antiAliasFilter": false }
+    }
+  ]
+}

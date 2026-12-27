@@ -1,0 +1,88 @@
+{
+  "id": "maths/bayes-base-rate",
+  "subject": "maths",
+  "instrumentId": "maths-bayes-base-rate",
+  "title": "Bayes' Theorem & the Base-Rate Fallacy",
+  "subtitle": "Why a '95% accurate' medical test is wrong 84% of the time on a rare disease.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["conservation", "boundary-condition", "trade-off"],
+  "references": [
+    {
+      "title": "OpenStax Introductory Statistics — 3.2 Independent & Mutually Exclusive Events (Bayes)",
+      "url": "https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events"
+    }
+  ],
+  "honestyNote": "Assumes a second confirmatory test is strictly statistically independent of the first. In real medicine, correlated errors (cross-reacting antibodies, identical lab sample swaps) prevent multiplying likelihood ratios naively.",
+  "initialParams": { "prevalencePct": 1.0, "sensitivityPct": 95, "specificityPct": 95, "repeatTest": false },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Suppose a screening test is 95% sensitive and 95% specific, and you test positive for a condition affecting 1% of people. Intuition screams '95% chance I'm sick!'—yet Bayes reveals only a 16.1% chance!",
+      "prompt": "Look at the crimson bar: 49.5 false alarms swamp just 9.5 true positives.",
+      "targetParams": { "prevalencePct": 1.0, "sensitivityPct": 95, "specificityPct": 95, "repeatTest": false }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Translate percentages into natural frequencies out of 1,000 people: 10 are sick (9.5 catch positive), while 990 are healthy (5% false alarms = 49.5 wrong flags). Healthy people vastly outnumber sick ones.",
+      "prompt": "Raise Prevalence from 1% to 15% and watch the green True Positive bar dominate.",
+      "targetParams": { "prevalencePct": 15.0, "sensitivityPct": 95, "specificityPct": 95, "repeatTest": false }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "In odds form, Posterior Odds = Prior Odds × Likelihood Ratio (LR+). Sensitivity only adjusts the numerator slightly, while cutting false positives (raising Specificity) multiplies LR+ dramatically.",
+      "prompt": "Drop Sensitivity to 80% vs raise Specificity to 99% to see which drives PPV.",
+      "targetParams": { "prevalencePct": 1.0, "sensitivityPct": 95, "specificityPct": 99.0, "repeatTest": false }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not screen the entire healthy population for ultra-rare diseases (0.2%) with a 95%-accurate test? False alarms explode past 96%—triggering unnecessary biopsies, panic, and overwhelmed hospitals!",
+      "prompt": "Set Prevalence to 0.2% to observe 96.3% false alarms.",
+      "targetParams": { "prevalencePct": 0.2, "sensitivityPct": 95, "specificityPct": 95, "repeatTest": false }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "This exact base-rate fallacy ruins fraud detection, spam filters, security alarms, and forensic DNA matching whenever engineers overlook how rare the true event actually is.",
+      "prompt": "Trace how sequential testing collapses false discovery.",
+      "targetParams": { "prevalencePct": 1.0, "sensitivityPct": 95, "specificityPct": 95, "repeatTest": true },
+      "dominoSteps": [
+        "Rare base rate (1%) gives prior odds of 1 : 99 against disease",
+        "One 95% test multiplies odds by LR+ = 19 → still only 19 : 99 (~16%)",
+        "Second independent test multiplies by LR+ = 19 AGAIN → 361 : 99 (~78%!)",
+        "Clinicians screen broadly first, then confirm positives with orthogonal assays"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "HIV screening pairs a rapid ELISA test with a confirmatory Western blot / PCR, credit-card issuers pair ML flags with SMS verification, and radiologists filter mammograms by age-specific prior risk.",
+      "prompt": "Toggle Add 2nd Confirmatory Test to see PPV leap from 16% to 78.5%.",
+      "targetParams": { "prevalencePct": 1.0, "sensitivityPct": 95, "specificityPct": 95, "repeatTest": true }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Keeping rare prevalence ≤ 1.0% and single-test specificity realistic (≤ 95.5%), raise Posterior P(D|+) to ≥ 75% without buying a magical 99.9% single assay.",
+      "prompt": "Defeat the base-rate trap sequentially, then Check Solution.",
+      "targetParams": { "prevalencePct": 1.0, "sensitivityPct": 95, "specificityPct": 95, "repeatTest": false }
+    }
+  ]
+}

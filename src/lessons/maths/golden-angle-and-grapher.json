@@ -1,0 +1,103 @@
+{
+  "id": "maths/golden-angle-and-grapher",
+  "subject": "maths",
+  "instrumentId": "maths-golden-grapher",
+  "title": "The Golden Angle & Safe Calculus Grapher",
+  "subtitle": "Why sunflowers choose 137.508°—the irrational angle farthest from every fraction.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["closure-error", "trade-off", "boundary-condition"],
+  "references": [
+    {
+      "title": "Vogel (1979) — A Better Way to Construct the Sunflower Head (Mathematical Biosciences)"
+    },
+    {
+      "title": "OpenStax Calculus Vol. 1 — Derivatives & Definite Integrals",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+    }
+  ],
+  "honestyNote": "Vogel's spiral models idealized constant-area radial growth (r ∝ √n) with fixed divergence angle. Real botanical meristems also exhibit mechanical auxin feedback and slight pitch variation near the outer rim. The expression grapher uses central finite differences (h=1e-5) and midpoint Riemann sums (160 steps).",
+  "initialParams": {
+    "mathsTab": "phyllotaxis",
+    "angleDeg": 137.0,
+    "seedCount": 220,
+    "expression": "sin(x) + 0.35 * x",
+    "xProbe": 1.2,
+    "intA": 0,
+    "intB": 2.5
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A sunflower head packs hundreds of seeds tightly without leaving empty wedges. At 137.0 degrees, seeds line up into curved spokes with wasted gaps; nudge just half a degree to 137.508° and the disk fills evenly.",
+      "prompt": "Compare 137.0° against 137.508° using the Divergence Angle presets.",
+      "targetParams": { "mathsTab": "phyllotaxis", "angleDeg": 137.0 },
+      "actions": [
+        { "label": "Snap to Golden Angle (137.508°)", "variant": "good", "setParams": { "angleDeg": 137.508 } },
+        { "label": "Test Rational 120°", "variant": "warn", "setParams": { "angleDeg": 120 } }
+      ]
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Each new seed n sprouts at radius √n and rotates by angle θ. Meanwhile, our Safe Calculus Grapher samples continuous functions via a recursive-descent parser—never eval()—computing live tangents and Riemann areas.",
+      "prompt": "Explore the Safe Expression & Calculus Grapher tab.",
+      "targetParams": { "mathsTab": "grapher", "xProbe": 1.2 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Why 137.508 degrees? It equals 360° × (1 − 1/φ), where φ is the Golden Ratio. Its continued fraction is pure 1s, making it mathematically the most irrational number—the hardest to approximate with simple fractions.",
+      "prompt": "Sweep slowly from 137.3° through 137.7° to feel how razor-sharp the packing peak is.",
+      "targetParams": { "mathsTab": "phyllotaxis", "angleDeg": 137.508 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not space seeds at a clean 90° or 120°? Any rational fraction p/q of a circle repeats after q turns, stacking every subsequent seed directly behind an older one into just q radial spokes.",
+      "prompt": "Test 120° (1/3 turn) to see three stark radial spokes appear.",
+      "targetParams": { "mathsTab": "phyllotaxis", "angleDeg": 120 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Because continued fraction convergents of φ are Fibonacci ratios (5/13, 8/21, 13/34), Fibonacci spiral counts emerge automatically as a second-order consequence of avoiding overlap!",
+      "prompt": "Trace the causal chain from irrationality to Fibonacci spirals.",
+      "targetParams": { "mathsTab": "phyllotaxis", "angleDeg": 137.508, "seedCount": 300 },
+      "dominoSteps": [
+        "Local repulsion pushes each bud away from neighbors",
+        "Growth settles at most irrational angle (137.508°)",
+        "Rational approximations occur at Fibonacci denominators",
+        "Opposite spiral counts (21 & 34) appear automatically"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Beyond pinecones and sunflowers, concentrated solar mirror fields and phased-array radio antennas arrange elements along Vogel's Golden Spiral to eliminate grating lobes and maximize packing density.",
+      "prompt": "Inspect high-density 320-element Golden Spiral packing.",
+      "targetParams": { "mathsTab": "phyllotaxis", "angleDeg": 137.508, "seedCount": 320 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Eliminate the radial spokes! Tune the Divergence Angle within ±0.08° of the Golden Angle so Packing Uniformity reaches ≥ 85.0%.",
+      "prompt": "Tune Divergence Angle for optimal packing, then click Check Solution.",
+      "targetParams": { "mathsTab": "phyllotaxis", "angleDeg": 136.8, "seedCount": 220 }
+    }
+  ]
+}

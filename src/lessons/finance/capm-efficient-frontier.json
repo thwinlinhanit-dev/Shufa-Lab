@@ -1,0 +1,88 @@
+{
+  "id": "finance/capm-efficient-frontier",
+  "subject": "finance",
+  "instrumentId": "finance-efficient-frontier",
+  "title": "Modern Portfolio Theory, Correlation & the Efficient Frontier",
+  "subtitle": "How adding a volatile uncorrelated asset can actually LOWER total portfolio risk.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["trade-off", "conservation", "boundary-condition"],
+  "references": [
+    {
+      "title": "Markowitz, H. (1952) — Portfolio Selection, Journal of Finance",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1952.tb01525.x"
+    }
+  ],
+  "honestyNote": "Uses static expected returns, volatilities, and pairwise correlations. In real financial panics, historical correlations are unstable and often surge toward +1 simultaneously—requiring crisis hedges or tail-risk diversification beyond two-moment variance.",
+  "initialParams": { "stockPct": 50, "bondPct": 50, "stockBondCorr": -0.2 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A straight line between Bonds (6% risk) and Stocks (17.5% risk) would be intuitive—yet actual portfolios bend leftward into a curved hyperbola, giving MORE return for LESS risk than owning Bonds alone!",
+      "prompt": "Notice the dashed frontier curve bowing left of the 6% Bonds dot when ρ = −0.35.",
+      "targetParams": { "stockPct": 25, "bondPct": 75, "stockBondCorr": -0.35 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Total variance adds a covariance cross-term proportional to correlation ρ. When two assets zag in opposite directions (ρ < 0), their daily swings cancel out—pushing the combined dot above and left of either component.",
+      "prompt": "Sweep Stock Weight from 0% to 100% and watch the blue dot trace the curve.",
+      "targetParams": { "stockPct": 40, "bondPct": 60, "stockBondCorr": -0.2 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Investors optimize the Sharpe Ratio: excess return above cash per unit of volatility. Because uncorrelated assets slash the denominator σ without hurting average return, diversification is called finance's only free lunch.",
+      "prompt": "Compare Sharpe at 100% Stocks (0.46) vs 35/65 mix (~0.66).",
+      "targetParams": { "stockPct": 35, "bondPct": 65, "stockBondCorr": -0.2 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not assume a classic 60/40 Stock/Bond portfolio is always safe? During high-inflation shocks like 2022, Stock–Bond correlation flips to +0.60—straightening the frontier curve and making both fall together!",
+      "prompt": "Slide Correlation (ρ) to +0.60 and watch the left bow flatten into a straight line.",
+      "targetParams": { "stockPct": 60, "bondPct": 40, "stockBondCorr": 0.6 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "When Stocks and Bonds turn positively correlated, reducing Bond weight below 100 − Stocks opens space for a third negatively correlated leg (Gold at ρ = −0.18)—pushing the portfolio OUTSIDE the broken 2-asset curve!",
+      "prompt": "Lower Bonds to 45% with Stocks at 30% (25% Gold) under ρ = +0.60.",
+      "targetParams": { "stockPct": 30, "bondPct": 45, "stockBondCorr": 0.6 },
+      "dominoSteps": [
+        "Inflationary shock flips Stock–Bond correlation ρ from −0.2 to +0.6",
+        "2-asset Stock/Bond frontier collapses into a steep straight line",
+        "Adding a 3rd uncorrelated/anti-correlated asset re-introduces cancellation",
+        "Blue 3-asset dot jumps left of the 2-asset dashed frontier!"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Institutional endowments, risk-parity funds, and sovereign wealth portfolios allocate explicitly across distinct macroeconomic correlation regimes—equities, nominal bonds, commodities, and inflation-linked assets.",
+      "prompt": "Compare 50/50 Stocks/Bonds vs 30/45/25 mix during ρ = +0.60.",
+      "targetParams": { "stockPct": 30, "bondPct": 45, "stockBondCorr": 0.6 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: During an inflationary regime (Stock–Bond correlation ρ ≥ +0.55), adjust Stock & Bond weights so leftover Gold diversifies risk—achieving Sharpe ≥ 0.59 with portfolio volatility σ ≤ 8.50%.",
+      "prompt": "Blend in Gold beside Stocks & Bonds, then Check Solution.",
+      "targetParams": { "stockPct": 60, "bondPct": 40, "stockBondCorr": 0.6 }
+    }
+  ]
+}

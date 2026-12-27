@@ -1,0 +1,97 @@
+{
+  "id": "biology/lotka-volterra",
+  "subject": "biology",
+  "instrumentId": "biology-lotka-volterra",
+  "title": "Predator-Prey Cycles & the Paradox of Enrichment",
+  "subtitle": "Why doubling a prey population's food supply can trigger boom-bust extinction crashes.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["feedback-loop", "boundary-condition", "trade-off", "conservation"],
+  "references": [
+    {
+      "title": "OpenStax Biology 2e — Ch. 45.6 Community Ecology (Predation & Cycles)",
+      "url": "https://openstax.org/books/biology-2e/pages/45-6-community-ecology"
+    },
+    {
+      "title": "Rosenzweig, M. L. (1971) — Paradox of Enrichment, Science 171(3969)",
+      "url": "https://www.science.org/doi/10.1126/science.171.3969.385"
+    }
+  ],
+  "honestyNote": "Uses a deterministic continuous Rosenzweig-MacArthur ODE (RK4 integration) with Holling Type II saturating predation. Real ecosystems add spatial refuges, seasonal breeding, weather shocks, and demographic stochasticity—where tiny trough values cause actual extinction rather than smoothly recovering.",
+  "initialParams": {
+    "carryingCapacity": 10.0,
+    "attackRate": 0.4,
+    "predatorMortality": 0.4,
+    "viewMode": "time"
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Snowshoe hares and Canada lynx oscillate in coupled ten-year waves: abundant hares fuel lynx growth, heavy predation crashes hares, and starving lynx collapse a year or two later.",
+      "prompt": "Observe the predator peak lagging slightly behind each prey peak.",
+      "targetParams": { "carryingCapacity": 10.0, "attackRate": 0.4, "predatorMortality": 0.4, "viewMode": "time" }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Switch to the Phase Plane to see the two nullclines cross. When the predator line intersects the prey hump on its downward right slope, perturbations spiral smoothly inward to steady coexistence.",
+      "prompt": "Inspect the stable spiral converging onto the green equilibrium dot.",
+      "targetParams": { "carryingCapacity": 9.5, "attackRate": 0.4, "predatorMortality": 0.4, "viewMode": "phase" }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Predators cannot eat infinitely fast—handling time caps their intake (Holling Type II saturation). That bend lets abundant prey briefly outrun predation before predators explode and overshoot.",
+      "prompt": "Compare carrying capacity K against the vertical Hopf bifurcation line.",
+      "targetParams": { "carryingCapacity": 11.5, "attackRate": 0.4, "predatorMortality": 0.4, "viewMode": "phase" }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not fertilize the forest so both hares and lynx thrive forever? Push K to 28 and the equilibrium crosses the Hopf bifurcation—turning calm coexistence into terrifying boom-bust crashes near zero.",
+      "prompt": "Raise K to 28 and watch troughs plunge into the red extinction band.",
+      "targetParams": { "carryingCapacity": 28, "attackRate": 0.4, "predatorMortality": 0.4, "viewMode": "time" }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "In real lakes and meadows, nutrient runoff triggers algal blooms and collapses, while a single cold winter during the trough of a limit cycle wipes out finite predator populations permanently.",
+      "prompt": "Trace the enrichment-to-collapse feedback chain.",
+      "targetParams": { "carryingCapacity": 30, "attackRate": 0.4, "predatorMortality": 0.4, "viewMode": "phase" },
+      "dominoSteps": [
+        "Nutrient enrichment raises prey carrying capacity K past K_crit",
+        "Equilibrium moves left of the prey hump (Hopf bifurcation)",
+        "Limit cycle amplitude explodes; troughs skim near zero",
+        "Random winter shock wipes out sparse predators → total crash"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Conservationists manage eutrophication, wolf-elk balance, and biocontrol mites using phase-plane stability—keeping habitats structurally heterogeneous instead of blindly maximizing food supply.",
+      "prompt": "Switch back to Balanced Forest (K = 9.5) to confirm damped recovery.",
+      "targetParams": { "carryingCapacity": 9.5, "attackRate": 0.4, "predatorMortality": 0.4, "viewMode": "time" }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Starting from an over-enriched crash ecosystem (K = 26), tune carrying capacity, mortality, or attack rate while keeping K ≥ 8.0 so the system stabilizes into a damped spiral (prey floor ≥ 1.20, predator floor ≥ 0.80, swing ≤ 4.5×).",
+      "prompt": "Stabilize the enriched ecosystem, then click Check Solution.",
+      "targetParams": { "carryingCapacity": 26, "attackRate": 0.4, "predatorMortality": 0.4, "viewMode": "time" }
+    }
+  ]
+}

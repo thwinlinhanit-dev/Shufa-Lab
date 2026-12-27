@@ -1,0 +1,92 @@
+{
+  "id": "chemistry/acid-base-titration",
+  "subject": "chemistry",
+  "instrumentId": "chemistry-acid-base-titration",
+  "title": "Acid-Base Titrations, Buffers & the Equivalence Trap",
+  "subtitle": "Why 'neutralization' of a weak acid finishes at pH 8.72—and why the wrong indicator ruins your reading.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["log-scale", "boundary-condition", "trade-off"],
+  "references": [
+    {
+      "title": "OpenStax Chemistry 2e — 14.7 Acid-Base Titrations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations"
+    }
+  ],
+  "honestyNote": "Solves exact charge-balance equilibrium at 25°C (Kw = 1.0×10⁻¹⁴) for ideal dilute monoprotic acids ignoring activity coefficients, CO₂ dissolution into NaOH, and indicator acid-base consumption.",
+  "initialParams": {
+    "acidType": "weak",
+    "baseVolumeMl": 12.5,
+    "indicator": "bromothymol-blue"
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "As strong base drips into acid, pH hardly budges at first—then suddenly rockets upward across several full pH units within a single drop around the stoichiometric equivalence point at 25.0 mL.",
+      "prompt": "Compare the flat buffer plateau around 12.5 mL to the vertical cliff at 25.0 mL.",
+      "targetParams": { "acidType": "weak", "baseVolumeMl": 12.5, "indicator": "bromothymol-blue" }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Halfway to equivalence (12.5 mL), exactly half the weak acid has become its conjugate base. By Henderson-Hasselbalch, pH equals pKa (4.76) right there, giving maximum resistance against pH change.",
+      "prompt": "Switch between Strong Acid (HCl) and Weak Acid (Acetic) to spot the buffer zone.",
+      "targetParams": { "acidType": "strong", "baseVolumeMl": 12.5, "indicator": "bromothymol-blue" }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Because pH is logarithmic, cutting hydrogen ions by 1000× near equivalence spans 3 full units inside one drop. For acetic acid, leftover acetate ions hydrolyze water—lifting the equivalence point to pH 8.72.",
+      "prompt": "Set buret to 25.0 mL on Acetic Acid and verify equivalence pH is 8.72.",
+      "targetParams": { "acidType": "weak", "baseVolumeMl": 25.0, "indicator": "phenolphthalein" }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not always use Methyl Orange or neutral Bromothymol Blue? For weak acetic acid, Methyl Orange turns amber at only 3 mL—a catastrophic −22 mL error—and even neutral Bromothymol Blue misses early!",
+      "prompt": "Click Methyl Orange on Acetic Acid and read the endpoint error.",
+      "targetParams": { "acidType": "weak", "baseVolumeMl": 25.0, "indicator": "methyl-orange" }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "For very weak acids like hypochlorous acid (pKa 7.53), the equivalence jump shrinks so much that visual indicators turn blurry across several milliliters—forcing labs to use electronic pH meters instead.",
+      "prompt": "Inspect Very Weak Acid (HClO) to see the flattened equivalence slope.",
+      "targetParams": { "acidType": "very-weak", "baseVolumeMl": 25.0, "indicator": "thymolphthalein" },
+      "dominoSteps": [
+        "Higher pKa weakens acid dissociation (Ka shrinks exponentially)",
+        "Conjugate base becomes stronger, pushing equivalence pH higher",
+        "Buffer plateau rises while excess-base ceiling stays fixed near pH 13",
+        "Vertical jump collapses → visual color change smears out"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Blood plasma buffers carbonic acid near pH 7.4 via the exact same conjugate-pair chemistry, while food labs titrate vinegar and wine acidity using phenolphthalein specifically for acetic acid's basic endpoint.",
+      "prompt": "Preview Acetic Acid matched with Phenolphthalein.",
+      "targetParams": { "acidType": "weak", "baseVolumeMl": 25.0, "indicator": "phenolphthalein" }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: For Weak Acid (CH₃COOH), pick an indicator whose transition accurately captures the equivalence point AND park the buret at 25.0 mL (±0.5 mL).",
+      "prompt": "Choose the right indicator and move NaOH to 25.0 mL, then Check Solution.",
+      "targetParams": { "acidType": "weak", "baseVolumeMl": 10.0, "indicator": "methyl-orange" }
+    }
+  ]
+}

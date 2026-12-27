@@ -1,0 +1,88 @@
+{
+  "id": "physics/rc-filter-bode",
+  "subject": "physics",
+  "instrumentId": "physics-rc-bode",
+  "title": "RC Filters, −3 dB Cutoffs & Bode Phase Lag",
+  "subtitle": "Why capacitors let slow signals cruise right through while attenuating fast ripples by −20 dB/decade.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["boundary-condition", "log-scale", "trade-off"],
+  "references": [
+    {
+      "title": "OpenStax University Physics Vol. 2 — 15.2 AC Circuits & Reactance",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/15-2-reactance-inductive-and-capacitive"
+    }
+  ],
+  "honestyNote": "Models an ideal unloaded first-order passive RC network with zero parasitic inductance or source output impedance. Connecting a low-impedance speaker directly across C lowers the effective resistance and shifts fc higher.",
+  "initialParams": { "resistorKOhm": 1.0, "capacitanceNf": 1000, "probeFreqHz": 160 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Put a resistor in series and a capacitor to ground, and low-frequency bass passes straight out—while rapid treble gets shorted away by the capacitor, shrinking output amplitude and lagging behind in phase.",
+      "prompt": "Drag Input Signal Frequency from 30 Hz to 3,000 Hz and watch the amber output wave shrink and shift right.",
+      "targetParams": { "resistorKOhm": 1.0, "capacitanceNf": 1000, "probeFreqHz": 160 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "At the cutoff frequency fc = 1/(2πRC), capacitor impedance matches resistance R. Output amplitude drops to 1/√2 (70.7%, or −3.0 dB = half power) and output lags input by exactly −45 degrees.",
+      "prompt": "Verify Probe Gain ≈ −3.0 dB and Phase Lag = −45° right at fc = 159 Hz.",
+      "targetParams": { "resistorKOhm": 1.0, "capacitanceNf": 1000, "probeFreqHz": 159 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Capacitor reactance drops as 1/f. On a log-log Bode chart, multiplying frequency by 10 divides gain by 10—tracing a dead-straight diagonal slope of −20 dB per decade forever.",
+      "prompt": "Check 1 kHz Rejection vs 100 Hz (roughly one decade past fc).",
+      "targetParams": { "resistorKOhm": 1.0, "capacitanceNf": 1000, "probeFreqHz": 1600 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not set fc huge so there's zero phase lag in audio? Tap Bright (1.59 kHz): high treble hiss pours right into your subwoofer with barely −1.4 dB of rejection—leaving harsh midrange mud!",
+      "prompt": "Click Bright (1.59 kHz) and check 1 kHz Rejection.",
+      "targetParams": { "resistorKOhm": 1.0, "capacitanceNf": 100, "probeFreqHz": 1000 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Every pole adds −90° of phase lag. Inside feedback amplifiers or drones, cascading three sluggish RC stages stacks −180° phase shift—turning negative stabilization feedback into unstable positive oscillation!",
+      "prompt": "Probe 2,000 Hz to observe phase lag approaching −90°.",
+      "targetParams": { "resistorKOhm": 1.0, "capacitanceNf": 1000, "probeFreqHz": 2000 },
+      "dominoSteps": [
+        "Charging C takes time τ = RC → output waveform lags input angle",
+        "Above fc, each RC filter stage approaches −90° phase shift",
+        "Two or three stages inside a feedback loop invert phase (−180°)",
+        "Negative feedback flips positive → amplifier oscillates wildly"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Audio speaker crossovers, ADC anti-aliasing filters, switch-debounce buttons, and PWM-to-analog DAC smoothers all choose R × C solely to place fc cleanly between desired signal and unwanted noise.",
+      "prompt": "Compare Subwoofer (159 Hz) vs Bright (1.59 kHz).",
+      "targetParams": { "resistorKOhm": 1.0, "capacitanceNf": 1000, "probeFreqHz": 160 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Design a passive subwoofer low-pass filter by tuning R and C so −3 dB cutoff fc sits inside 150–170 Hz AND 1,000 Hz treble is attenuated by ≤ −15 dB.",
+      "prompt": "Tune R and C into the 150–170 Hz target window, then Check Solution.",
+      "targetParams": { "resistorKOhm": 1.0, "capacitanceNf": 100, "probeFreqHz": 1000 }
+    }
+  ]
+}

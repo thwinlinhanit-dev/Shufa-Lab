@@ -1,0 +1,98 @@
+{
+  "id": "finance/order-book-liquidity",
+  "subject": "finance",
+  "instrumentId": "finance-order-book",
+  "title": "Limit Order Books, Spreads & Liquidity Slippage",
+  "subtitle": "Why 'last traded price' is an illusion—and how large orders move the market against themselves.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["boundary-condition", "feedback-loop", "trade-off", "conservation"],
+  "references": [
+    {
+      "title": "OpenStax Principles of Finance — Securities Markets & Market Microstructure",
+      "url": "https://openstax.org/books/principles-finance/pages/1-2-role-of-the-financial-system"
+    },
+    {
+      "title": "Harris, L. (2003) — Trading and Exchanges: Market Microstructure for Practitioners",
+      "url": "https://global.oup.com/academic/product/trading-and-exchanges-9780195144703"
+    }
+  ],
+  "honestyNote": "Models a stylized 10-level symmetric limit order book with deterministic replenishment between TWAP slices and linear permanent drift (0.14× raw slice slippage). Real electronic markets feature hidden iceberg liquidity, adversarial front-running, canceling quotes during volatility spikes, and cross-venue arbitrage.",
+  "initialParams": {
+    "side": "buy",
+    "orderShares": 1800,
+    "depthDensity": 1.0,
+    "spreadBps": 12,
+    "slices": 1
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Every stock or crypto chart displays a single 'current price'—yet real exchanges hold a ladder of resting buy bids and sell asks. Only a few hundred shares sit at the best quoted price.",
+      "prompt": "Compare the thin liquidity near $100.00 to deeper tiers farther away.",
+      "targetParams": { "side": "buy", "orderShares": 1800, "depthDensity": 1.0, "spreadBps": 12, "slices": 1 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A market order consumes resting orders starting from the inside quote outward. Your actual fill is the volume-weighted average price (VWAP) across every tier you sweep—not the headline quote.",
+      "prompt": "Drag Target Order Size from 200 to 2,600 shares and watch VWAP slide upward.",
+      "targetParams": { "side": "buy", "orderShares": 2600, "depthDensity": 1.0, "spreadBps": 12, "slices": 1 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Market makers charge the bid-ask spread for absorbing inventory risk. When you demand immediacy with a huge single sweep, you climb steeply up the ask staircase and pay both spread and slippage.",
+      "prompt": "Slice the same 1,800-share order into 4 TWAP chunks to inspect the drop in slippage.",
+      "targetParams": { "side": "buy", "orderShares": 1800, "depthDensity": 1.0, "spreadBps": 12, "slices": 4 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not ignore depth during calm days? During news shocks, market makers yank quotes (depth drops to 0.4×) while spreads widen to 48 bps—turning a routine stop-loss sell order into a brutal fill.",
+      "prompt": "Switch to Market Sell in thin panic liquidity (0.4× depth, 48 bps spread).",
+      "targetParams": { "side": "sell", "orderShares": 2000, "depthDensity": 0.4, "spreadBps": 48, "slices": 1 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Swept books create cascading feedback loops: triggered stop-losses push prices lower, liquidating leveraged margin accounts, which fire more market sells into an even thinner bid stack.",
+      "prompt": "Trace the flash-crash liquidity spiral.",
+      "targetParams": { "side": "sell", "orderShares": 2800, "depthDensity": 0.4, "spreadBps": 40, "slices": 1 },
+      "dominoSteps": [
+        "Initial sell wave clears the thin inside bid tiers",
+        "Automated stop-losses and margin calls convert to market sells",
+        "Market makers widen spreads and withdraw depth to protect capital",
+        "Price gaps violently downward until value buyers step back in"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Pension funds and ETF desks use TWAP/VWAP algorithms and limit orders to slice multi-million-dollar trades across hours—sacrificing speed to hide footprints and keep slippage under basis-point budgets.",
+      "prompt": "Compare 1 slice vs 6 slices for a 2,400-share buy order.",
+      "targetParams": { "side": "buy", "orderShares": 2400, "depthDensity": 1.0, "spreadBps": 12, "slices": 6 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Fill at least 1,800 shares with zero unfilled quantity, spread ≤ 16 bps, and total slippage ≤ 0.35% (35 bps). Slice the order or optimize liquidity depth to hit target.",
+      "prompt": "Reduce slippage below 35 bps on ≥ 1,800 shares, then Check Solution.",
+      "targetParams": { "side": "buy", "orderShares": 2000, "depthDensity": 0.8, "spreadBps": 14, "slices": 1 }
+    }
+  ]
+}

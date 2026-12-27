@@ -1,0 +1,109 @@
+{
+  "id": "art/color-and-hierarchy",
+  "subject": "art",
+  "instrumentId": "art-color-hierarchy",
+  "title": "Luminance Contrast, Pigment & Visual Hierarchy",
+  "subtitle": "Why blue + yellow light makes white while paint makes green—and why contrast beats hue.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["trade-off", "boundary-condition", "conservation"],
+  "references": [
+    {
+      "title": "W3C WCAG 2.1 Relative Luminance & Contrast Ratio Specification",
+      "url": "https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio"
+    },
+    {
+      "title": "Machado, Oliveira & Fernandes (2009) — Color Vision Deficiency Simulation"
+    }
+  ],
+  "honestyNote": "Subtractive pigment mixing uses a simplified 3-channel spectral reflectance product rather than full 31-band Kubelka-Munk pigment scattering, and colorblind matrices represent complete dichromacy (severity 1.0) on standard sRGB displays.",
+  "initialParams": {
+    "studioTab": "hierarchy",
+    "visionMode": "normal",
+    "bgHex": "#0f172a",
+    "fgHex": "#475569",
+    "accentHex": "#b91c1c",
+    "headlineScale": 2.3,
+    "allBold": false,
+    "mixColor1": "#0000ff",
+    "mixColor2": "#ffff00"
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A poster can look colorful yet remain unreadable. Compare normal color vision against the Grayscale Squint Test: when luminance values are too close, text vanishes.",
+      "prompt": "Toggle 'Squint (Gray)' above the poster to test luminance contrast.",
+      "targetParams": { "studioTab": "hierarchy", "visionMode": "grayscale", "bgHex": "#0f172a", "fgHex": "#475569" },
+      "actions": [
+        { "label": "Toggle Grayscale Squint", "variant": "primary", "setParams": { "visionMode": "grayscale" } },
+        { "label": "Normal Vision", "setParams": { "visionMode": "normal" } }
+      ]
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "In additive light (screens), blue plus yellow wavelengths sum to white. In subtractive pigment (paint), each pigment absorbs wavelengths—leaving only the middle green band to reflect back to your eye.",
+      "prompt": "Switch to Additive Light vs. Pigment mode to compare both overlaps.",
+      "targetParams": { "studioTab": "mixing", "visionMode": "normal" }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Human visual acuity runs through luminance channels first and color channels second. WCAG AA requires at least a 4.5-to-1 luminance ratio for body text so edges stay crisp regardless of color perception.",
+      "prompt": "Return to Poster Hierarchy and inspect the live WCAG Contrast Ratio.",
+      "targetParams": { "studioTab": "hierarchy", "visionMode": "normal", "bgHex": "#0f172a", "fgHex": "#e2e8f0" }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not make every headline, paragraph, and caption bold and large so nothing is missed? When everything screams for attention, hierarchy collapses to zero and scanning speed plummets.",
+      "prompt": "Activate 'Make Everything Bold' to see hierarchy collapse.",
+      "targetParams": { "studioTab": "hierarchy", "allBold": true, "headlineScale": 1.2 },
+      "actions": [
+        { "label": "Bold Everything (Anti-Pattern)", "variant": "warn", "setParams": { "allBold": true, "headlineScale": 1.2 } },
+        { "label": "Restore Hierarchy", "variant": "good", "setParams": { "allBold": false, "headlineScale": 2.4 } }
+      ]
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Designing solely by hue creates silent exclusions: red-on-dark-slate alarms look distinct to trichromats, yet collapse to nearly identical mud for ~8% of men with deuteranopia.",
+      "prompt": "Switch to Deuteranopia vision and inspect the red accent vs dark background.",
+      "targetParams": { "studioTab": "hierarchy", "visionMode": "deuteranopia", "bgHex": "#0f172a", "fgHex": "#475569", "accentHex": "#b91c1c" },
+      "dominoSteps": [
+        "Rely on hue alone (red vs dark slate)",
+        "Luminance values sit within 2:1",
+        "Deuteranopia collapses red/green channel",
+        "Critical alert becomes invisible to user"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Editorial broadsheets, aviation instruments, and WCAG-compliant design systems enforce luminance contrast budgets first—and always pair status colors with explicit shapes or text labels.",
+      "prompt": "Test a high-contrast accessible palette across vision modes.",
+      "targetParams": { "studioTab": "hierarchy", "visionMode": "normal", "bgHex": "#0f172a", "fgHex": "#f1f5f9", "accentHex": "#38bdf8", "allBold": false, "headlineScale": 2.4 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Fix this broken poster! Adjust the colors, headline scale, and bold toggle so BOTH normal Text Contrast and Deuteranopia Contrast reach ≥ 4.50:1, Headline Scale ≥ 1.8×, and 'Make Everything Bold' is OFF.",
+      "prompt": "Fix contrast & typographic hierarchy, then click Check Solution.",
+      "targetParams": { "studioTab": "hierarchy", "visionMode": "deuteranopia", "bgHex": "#0f172a", "fgHex": "#475569", "headlineScale": 1.3, "allBold": true }
+    }
+  ]
+}

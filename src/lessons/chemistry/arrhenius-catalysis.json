@@ -1,0 +1,88 @@
+{
+  "id": "chemistry/arrhenius-catalysis",
+  "subject": "chemistry",
+  "instrumentId": "chemistry-arrhenius-catalysis",
+  "title": "Arrhenius Kinetics, Boltzmann Tails & Catalysis",
+  "subtitle": "Why a 10°C nudge doubles reaction rate—and how catalysts unlock 1000× speed without changing ΔH.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["log-scale", "boundary-condition", "trade-off"],
+  "references": [
+    {
+      "title": "OpenStax Chemistry 2e — Ch. 12.5 Collision Theory & Catalysis",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory"
+    }
+  ],
+  "honestyNote": "Models the classic Arrhenius exponential factor k = A·exp(−Ea/RT) with a single effective steric constant A and 3D Maxwell-Boltzmann kinetic energy distribution. Real catalysts also exhibit surface saturation and poisoning.",
+  "initialParams": { "tempK": 330, "activationEnergyKJ": 75, "catalyzed": false },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Reactions don't speed up just because molecules bump slightly faster at higher temperature: they explode in rate because the tiny green tail above activation barrier Ea grows exponentially!",
+      "prompt": "Slide Temperature from 300 K to 420 K and watch the green shaded tail expand.",
+      "targetParams": { "tempK": 420, "activationEnergyKJ": 75, "catalyzed": false }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Inside e^(−Ea / RT), activation energy sits inside an exponent. That means linear shifts in either temperature T or barrier height Ea produce massive multiplicative jumps in rate k.",
+      "prompt": "Compare Relative Rate k/k₀ at 300 K vs 350 K.",
+      "targetParams": { "tempK": 350, "activationEnergyKJ": 75, "catalyzed": false }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Click Catalyst Pathway ON: instead of ramming harder over the 75 kJ/mol mountain, a catalyst opens an alternate valley only 47 kJ/mol high—capturing orders of magnitude more molecules at room warmth.",
+      "prompt": "Toggle Catalyst Pathway ON and check the green Transition State drop.",
+      "targetParams": { "tempK": 330, "activationEnergyKJ": 75, "catalyzed": true }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not just crank temperature to 650 K instead of paying for expensive platinum or enzymes? Heat accelerates unwanted side reactions, denatures fragile proteins, and burns huge fuel bills!",
+      "prompt": "Test 600 K uncatalyzed vs 330 K catalyzed.",
+      "targetParams": { "tempK": 600, "activationEnergyKJ": 75, "catalyzed": false }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Look at the right diagram: ΔH stays frozen at −42 kJ/mol whether catalyzed or not. A catalyst lowers the kinetic mountain peak from both directions identically, so equilibrium ratio Keq never budges.",
+      "prompt": "Watch ΔH remain locked at −42 kJ/mol as Catalyst toggles.",
+      "targetParams": { "tempK": 340, "activationEnergyKJ": 75, "catalyzed": true },
+      "dominoSteps": [
+        "Arrhenius rate depends exponentially on −Ea / RT",
+        "High temperature unselectively accelerates unwanted side pathways",
+        "A catalyst routes reactants via a lower-energy transition intermediate",
+        "Rates surge exponentially at mild temperature while ΔH and Keq stay conserved"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Without biological enzymes cutting activation barriers inside cells, digesting a single meal at 37°C would take decades—and catalytic converters turn toxic exhaust into harmless gas at moderate tailpipe heat.",
+      "prompt": "Explore catalyzed kinetics near human body temperature (310 K).",
+      "targetParams": { "tempK": 310, "activationEnergyKJ": 75, "catalyzed": true }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Keeping temperature gently ≤ 375 K (102 °C) so delicate feedstock survives, engage the right conditions to hit Relative Rate k/k₀ ≥ 120×.",
+      "prompt": "Unlock catalytic speed under the 375 K thermal ceiling, then Check Solution.",
+      "targetParams": { "tempK": 320, "activationEnergyKJ": 75, "catalyzed": false }
+    }
+  ]
+}

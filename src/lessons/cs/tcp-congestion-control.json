@@ -1,0 +1,97 @@
+{
+  "id": "cs/tcp-congestion-control",
+  "subject": "cs",
+  "instrumentId": "cs-tcp-aimd",
+  "title": "TCP Congestion Control, AIMD & Bufferbloat",
+  "subtitle": "Why gigantic router buffers make your internet feel sluggish—without transferring a byte faster.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["feedback-loop", "trade-off", "boundary-condition", "pressure-flow"],
+  "references": [
+    {
+      "title": "RFC 5681 — TCP Congestion Control (Slow Start, AIMD & Fast Recovery)",
+      "url": "https://datatracker.ietf.org/doc/html/rfc5681"
+    },
+    {
+      "title": "Gettys, J. & Nichols, K. (2012) — Bufferbloat: Dark Buffers in the Internet, CACM",
+      "url": "https://queue.acm.org/detail.cfm?id=2071893"
+    }
+  ],
+  "honestyNote": "Models a single-flow deterministic TCP Reno sender with tail-drop FIFO queueing per RTT tick. Real internet links multiplex dozens of competing flows, experience random wireless loss, and increasingly deploy Active Queue Management (FQ-CoDel, CAKE) or delay-aware congestion control (BBR).",
+  "initialParams": {
+    "bdpPackets": 24,
+    "bufferPackets": 24,
+    "initialSsthresh": 24,
+    "baseRttMs": 30
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "TCP constantly probes how fast the internet pipe can drain by ramping up packets in flight until one overflows and drops—creating the iconic sawtooth wave of Slow Start and additive increase.",
+      "prompt": "Count the red packet-drop events at the peaks of the blue cwnd sawtooth.",
+      "targetParams": { "bdpPackets": 24, "bufferPackets": 24, "initialSsthresh": 24, "baseRttMs": 30 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Slow Start doubles cwnd every round-trip until hitting ssthresh. Then Congestion Avoidance switches to AIMD: add 1 packet per RTT while healthy, halve cwnd instantly on drop.",
+      "prompt": "Notice the steep exponential climb at tick 0–5 followed by steady linear ramps.",
+      "targetParams": { "bdpPackets": 24, "bufferPackets": 20, "initialSsthresh": 16, "baseRttMs": 30 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Additive increase / multiplicative decrease guarantees two things simultaneously: rapid convergence toward fairness among competing senders and eventual discovery of bottleneck capacity with zero central coordinator.",
+      "prompt": "Lower buffer to 6 packets to see frequent halving starve link utilization.",
+      "targetParams": { "bdpPackets": 24, "bufferPackets": 6, "initialSsthresh": 24, "baseRttMs": 30 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not stick a huge 150-packet buffer inside every router so packets never drop? Loss-based TCP only slows down when a packet drops—so huge buffers trap packets in long queues and explode latency 8×!",
+      "prompt": "Click Bloated Router (150 pkts) and watch peak RTT skyrocket past 200 ms.",
+      "targetParams": { "bdpPackets": 24, "bufferPackets": 150, "initialSsthresh": 24, "baseRttMs": 30 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Video calls, online games, and SSH keystrokes share the same bloated home queue behind a bulk file download—turning crisp 30 ms interactive clicks into stuttering 250 ms delays.",
+      "prompt": "Trace the Bufferbloat feedback cascade.",
+      "targetParams": { "bdpPackets": 24, "bufferPackets": 140, "initialSsthresh": 28, "baseRttMs": 30 },
+      "dominoSteps": [
+        "Oversized router queue hides congestion by preventing packet drops",
+        "TCP sender keeps pushing cwnd far past physical link capacity",
+        "Queue stays chronically full, inflating RTT from 30 ms to 200+ ms",
+        "Throughput barely rises while interactive calls lag severely"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Modern routers run FQ-CoDel or CAKE to keep queues tiny and signal congestion early, while Google's BBR estimates bottleneck bandwidth and minimum RTT directly instead of filling buffers until overflow.",
+      "prompt": "Compare Right-Sized (~1× BDP) to Bloated Router (150 pkts).",
+      "targetParams": { "bdpPackets": 24, "bufferPackets": 20, "initialSsthresh": 24, "baseRttMs": 30 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Starting from a severely bloated router (150 packets), tune the buffer size and ssthresh (with BDP ≥ 20) to keep utilization ≥ 82% while keeping avg RTT ≤ 52 ms and peak RTT ≤ 65 ms.",
+      "prompt": "Eliminate bufferbloat without starving the pipe, then Check Solution.",
+      "targetParams": { "bdpPackets": 24, "bufferPackets": 150, "initialSsthresh": 24, "baseRttMs": 30 }
+    }
+  ]
+}

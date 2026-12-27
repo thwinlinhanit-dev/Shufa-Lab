@@ -1,0 +1,88 @@
+{
+  "id": "finance/options-payoff-greeks",
+  "subject": "finance",
+  "instrumentId": "finance-options-greeks",
+  "title": "Options Pricing, Time Decay & the Greeks",
+  "subtitle": "Why you can be right about the stock's direction and still lose money to Theta.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["boundary-condition", "trade-off", "log-scale"],
+  "references": [
+    {
+      "title": "Black, F. & Scholes, M. (1973) — The Pricing of Options and Corporate Liabilities, JPE",
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/260062"
+    }
+  ],
+  "honestyNote": "Implements classic European Black-Scholes assuming constant volatility, log-normal returns, zero dividends, and continuous hedging. Real markets exhibit volatility smiles/skews, fat-tailed jump risk, and discrete transaction costs.",
+  "initialParams": { "optionType": "call", "spotPrice": 100, "strikePrice": 100, "volatilityPct": 28, "daysToExpiry": 30 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Unlike stock ownership, an option has asymmetric payoff: limited loss capped at the premium paid, and convex upside past the strike price. Before expiry, the smooth blue curve floats above the dashed hockey stick.",
+      "prompt": "Compare the smooth live curve against the sharp dashed expiry kink.",
+      "targetParams": { "optionType": "call", "spotPrice": 100, "strikePrice": 100, "volatilityPct": 28, "daysToExpiry": 30 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Every option price splits cleanly into two pieces: intrinsic value (profit if exercised right now) plus time value (the price of uncertainty remaining). That time value evaporates straight to zero on expiration day.",
+      "prompt": "Drag Days to Expiry down from 90 to 2 days and watch the blue bar melt.",
+      "targetParams": { "optionType": "call", "spotPrice": 100, "strikePrice": 100, "volatilityPct": 28, "daysToExpiry": 5 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Delta (Δ) tracks sensitivity to price moves; Vega (ν) tracks volatility; Theta (Θ) charges daily rent. Because variance grows with T, option value grows with √T—meaning daily decay accelerates ruthlessly near expiry.",
+      "prompt": "Compare Theta at 7 days vs 120 days to expiry.",
+      "targetParams": { "optionType": "call", "spotPrice": 100, "strikePrice": 100, "volatilityPct": 28, "daysToExpiry": 120 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not buy cheap 5-day out-of-the-money calls before big earnings? Even if the stock rises slightly, collapsing implied volatility ('IV crush') plus steep Theta can obliterate the option's value overnight!",
+      "prompt": "Lower Implied Volatility from 65% to 25% on a 7-day call to witness IV crush.",
+      "targetParams": { "optionType": "call", "spotPrice": 100, "strikePrice": 108, "volatilityPct": 65, "daysToExpiry": 7 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Market makers who sell options stay Delta-neutral by continuously buying dips and selling rallies—yet near expiration, spiking Gamma flips hedging flows into self-reinforcing 'gamma squeezes' that amplify stock swings.",
+      "prompt": "Trace the convexity-to-gamma-squeeze chain.",
+      "targetParams": { "optionType": "call", "spotPrice": 100, "strikePrice": 102, "volatilityPct": 35, "daysToExpiry": 4 },
+      "dominoSteps": [
+        "Retail traders buy huge waves of short-dated out-of-the-money calls",
+        "Dealers short those calls must buy underlying stock to hedge Delta",
+        "As stock nears strike K, high Gamma spikes Delta rapidly toward 1.0",
+        "Forced dealer buying drives price higher still (feedback squeeze)"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Airlines hedge jet-fuel spikes with calls, farmers lock minimum crop prices with puts, and portfolio managers buy protective puts as crash insurance—knowing exactly how much Theta rent they pay.",
+      "prompt": "Toggle Long Put to inspect downside insurance payoff below $100.",
+      "targetParams": { "optionType": "put", "spotPrice": 100, "strikePrice": 95, "volatilityPct": 28, "daysToExpiry": 60 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Starting from a rapidly bleeding 7-day call, adjust maturity and strike so you hold a Long Call with moderate Delta (0.50–0.65) while keeping daily Theta bleed ≤ $0.060/day.",
+      "prompt": "Tame Theta decay without losing Delta, then Check Solution.",
+      "targetParams": { "optionType": "call", "spotPrice": 100, "strikePrice": 100, "volatilityPct": 28, "daysToExpiry": 7 }
+    }
+  ]
+}

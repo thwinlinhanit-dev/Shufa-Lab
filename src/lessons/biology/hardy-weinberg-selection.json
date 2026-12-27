@@ -1,0 +1,88 @@
+{
+  "id": "biology/hardy-weinberg-selection",
+  "subject": "biology",
+  "instrumentId": "biology-hardy-weinberg",
+  "title": "Natural Selection, Heterozygote Advantage & Genetic Drift",
+  "subtitle": "Why lethal recessive genes refuse to vanish—and how tiny populations lose diversity by pure chance.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["conservation", "feedback-loop", "boundary-condition"],
+  "references": [
+    {
+      "title": "OpenStax Biology 2e — Ch. 19.1–19.2 Population Genetics & Mechanisms of Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"
+    }
+  ],
+  "honestyNote": "Models a single biallelic diploid locus with constant fitnesses, random mating, non-overlapping generations, zero mutation, and zero migration. Real evolution involves polygenic epistasis, frequency-dependent selection, and assortative mating.",
+  "initialParams": { "wAA": 0.85, "wAa": 1.0, "waa": 0.25, "popSizeN": 600, "initQ": 0.4 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "If recessive aa causes severe disease (fitness 0.25), intuition expects evolution to erase allele 'a' completely. Yet whenever heterozygote carriers Aa survive best, the population locks onto a permanent balanced equilibrium.",
+      "prompt": "Watch both lines converge stably near q* = 0.167 instead of crashing to 0.",
+      "targetParams": { "wAA": 0.85, "wAa": 1.0, "waa": 0.25, "popSizeN": 600, "initQ": 0.4 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "When wAa = 1.00 exceeds both wAA (0.85) and waa (0.25), selection pulls from both ends simultaneously: equilibrium settles cleanly at q* = s₁/(s₁ + s₂), where s₁ = wAa − wAA and s₂ = wAa − waa.",
+      "prompt": "Verify the green equilibrium line sits near q* = 0.167.",
+      "targetParams": { "wAA": 0.85, "wAa": 1.0, "waa": 0.25, "popSizeN": 1200, "initQ": 0.5 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "When malaria disappears (wAA rises back to 1.00), heterozygote advantage vanishes immediately. Directional selection resumes purging allele 'a' toward zero every generation.",
+      "prompt": "Raise wAA from 0.85 to 1.00 and watch q plunge downward.",
+      "targetParams": { "wAA": 1.0, "wAa": 1.0, "waa": 0.25, "popSizeN": 600, "initQ": 0.4 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not assume strong selection works identically in an endangered habitat of 25 individuals? Shrink N to 25 and Wright-Fisher sampling noise overpowers mild fitness edges—randomly fixing or erasing alleles forever!",
+      "prompt": "Drop Population Size N to 20–40 and watch the blue curve wander wildly off the dashed expectation.",
+      "targetParams": { "wAA": 0.95, "wAa": 1.0, "waa": 0.8, "popSizeN": 20, "initQ": 0.25 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Habitat fragmentation splits one large herd into tiny isolated islands—shrinking effective N, triggering random allele loss (drift), and eroding the genetic variation species need when climate or pathogens shift.",
+      "prompt": "Trace the bottleneck-to-diversity-loss chain.",
+      "targetParams": { "wAA": 0.92, "wAa": 1.0, "waa": 0.7, "popSizeN": 40, "initQ": 0.2 },
+      "dominoSteps": [
+        "Habitat fragmentation shrinks effective breeding population N",
+        "Generational coin-flip sampling variance scales as 1 / (2N)",
+        "Genetic drift randomly eliminates rare alleles despite slight fitness edge",
+        "Isolated islands lose heterozygosity and adaptive resilience"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Sickle-cell trait (HbS) against falciparum malaria, CFTR carriers, and MHC immune diversity are textbook balancing polymorphisms—while wildlife corridors explicitly preserve high N against drift.",
+      "prompt": "Compare N = 40 vs N = 800 under the same fitness table.",
+      "targetParams": { "wAA": 0.85, "wAa": 1.0, "waa": 0.25, "popSizeN": 800, "initQ": 0.4 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: With harsh disease cost waa ≤ 0.30 and malaria pressure wAA ≤ 0.88, configure heterozygote advantage and population size so polymorphism stabilizes safely between q = 0.10 and 0.35.",
+      "prompt": "Restore balanced polymorphism without drift collapse, then Check Solution.",
+      "targetParams": { "wAA": 0.85, "wAa": 0.82, "waa": 0.25, "popSizeN": 40, "initQ": 0.4 }
+    }
+  ]
+}

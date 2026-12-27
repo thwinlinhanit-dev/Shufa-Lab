@@ -1,0 +1,108 @@
+{
+  "id": "finance/fee-and-volatility-drag",
+  "subject": "finance",
+  "instrumentId": "finance-fee-volatility",
+  "title": "Fee Drag, Volatility & Sequence Risk",
+  "subtitle": "How a 'tiny' 1.5% annual fee devours a third of 30-year wealth—and why order of returns matters.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["log-scale", "trade-off", "boundary-condition", "conservation"],
+  "references": [
+    {
+      "title": "OpenStax Principles of Finance — Time Value of Money & Risk",
+      "url": "https://openstax.org/books/principles-finance/pages/7-1-the-time-value-of-money-tvmo"
+    },
+    {
+      "title": "Bogle, The Little Book of Common Sense Investing (Compounding Cost Math)"
+    }
+  ],
+  "honestyNote": "Monte Carlo trajectories use a log-normal IID return model with fixed annual mean/volatility and deterministic seeded sampling (500 paths). Real markets exhibit fat tails, volatility clustering, inflation shifts, and correlation spikes during crashes.",
+  "initialParams": {
+    "initialPrincipal": 100000,
+    "annualReturnPct": 7.0,
+    "annualFeePct": 1.5,
+    "volatilityPct": 18,
+    "years": 30,
+    "stockAllocPct": 100,
+    "withdrawalPct": 0,
+    "earlyCrash": false,
+    "drawdownTestPct": 50
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A 1.5% annual investment fee sounds trivial next to a 7% expected return. Yet over 30 years, that tiny percentage compounds against you, claiming more than a third of your final gross wealth.",
+      "prompt": "Compare the blue Gross curve against the green Net curve over 30 years.",
+      "targetParams": { "annualReturnPct": 7.0, "annualFeePct": 1.5, "years": 30, "withdrawalPct": 0, "earlyCrash": false },
+      "actions": [
+        { "label": "Drop Fee to 0.05% Index", "variant": "good", "setParams": { "annualFeePct": 0.05 } },
+        { "label": "Restore 1.50% Fee", "variant": "warn", "setParams": { "annualFeePct": 1.5 } }
+      ]
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Compound growth multiplies (1 + r)^t. Because the exponent t is 30 years, subtracting 1.5% from r shrinks the multiplier from 1.07^30 = 7.61× down to 1.055^30 = 4.98×—a 34.5% loss of ending capital.",
+      "prompt": "Sweep the Horizon slider from 10 to 40 years to watch exponential divergence.",
+      "targetParams": { "annualFeePct": 1.5, "years": 30, "drawdownTestPct": 50 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Volatility creates a second silent drag: geometric compounding equals roughly average return minus half the variance (σ²/2). Losing 50% requires a +100% gain just to get back to zero.",
+      "prompt": "Test a −50% drawdown on the Break-Even bar below.",
+      "targetParams": { "drawdownTestPct": 50, "volatilityPct": 24 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not stay 100% in high-volatility equities during retirement for maximum average return? When you withdraw cash every year, an early crash forces you to sell shares at rock-bottom prices—destroying the recovery base.",
+      "prompt": "Turn on 4.2% Annual Withdrawal + Year-1 Crash to see Ruin Probability spike.",
+      "targetParams": { "stockAllocPct": 100, "withdrawalPct": 4.2, "earlyCrash": true, "years": 25, "annualFeePct": 1.5 },
+      "actions": [
+        { "label": "Simulate 100% Equity + Crash", "variant": "warn", "setParams": { "stockAllocPct": 100, "withdrawalPct": 4.2, "earlyCrash": true, "years": 25 } }
+      ]
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Sequence-of-returns risk triggers a destructive feedback loop: an early crash plus fixed living withdrawals shrinks the remaining share count, leaving too few shares to participate when the market rebounds.",
+      "prompt": "Inspect the 10th-percentile red failure path in the Monte Carlo fan.",
+      "targetParams": { "stockAllocPct": 100, "withdrawalPct": 4.5, "earlyCrash": true, "years": 25 },
+      "dominoSteps": [
+        "Early −34% crash hits 100% equity portfolio",
+        "Fixed dollar withdrawals liquidate depressed shares",
+        "Remaining share count drops permanently",
+        "Subsequent market rebound fails to restore capital"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Low-cost diversified index funds and glide-path bond buffers directly target both drags: compressing annual fees near 0.05% while damping Year-1 drawdowns during withdrawal phases.",
+      "prompt": "Compare a balanced 65/35 allocation with 0.10% fee.",
+      "targetParams": { "stockAllocPct": 65, "annualFeePct": 0.1, "withdrawalPct": 4.0, "earlyCrash": true, "years": 25 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Survive the early crash! With Early Crash ON and Withdrawal ≥ 3.5% over 25 years, tune Equity Allocation and Annual Fee so Monte Carlo Ruin Probability is ≤ 10% and Median Ending Wealth stays ≥ $90k.",
+      "prompt": "Adjust Equity Allocation & Annual Fee, then click Check Solution.",
+      "targetParams": { "stockAllocPct": 100, "annualFeePct": 1.6, "withdrawalPct": 3.5, "earlyCrash": true, "years": 25, "initialPrincipal": 100000 }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "finance/kelly-criterion-ruin",
+  "subject": "finance",
+  "instrumentId": "finance-kelly-criterion",
+  "title": "Kelly Criterion, Geometric Growth & Overbetting Ruin",
+  "subtitle": "How betting too aggressively turns a winning +10% expected-value edge into guaranteed bankruptcy.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["log-scale", "boundary-condition", "trade-off"],
+  "references": [
+    {
+      "title": "Kelly, J. L. (1956) — A New Interpretation of Information Rate (Bell System Technical Journal)",
+      "url": "https://en.wikipedia.org/wiki/Kelly_criterion"
+    }
+  ],
+  "honestyNote": "Models repeated independent Bernoulli bets with exact known win probability p and fixed payout odds b:1. Real trading features skewed, fat-tailed return distributions and uncertain shifting win probabilities—making overestimation extra hazardous.",
+  "initialParams": { "winProbPct": 55, "oddsB": 1.2, "betFractionPct": 17.5 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Even with a rich +10% single-bet expected return (55% win rate at 1.2:1 odds), betting too big destroys wealth! Slide Bet Fraction up to 45% and watch geometric compound growth plunge BELOW zero!",
+      "prompt": "Drag Bet Fraction (f) from 17.5% to 45% and watch the equity curves dive.",
+      "targetParams": { "winProbPct": 55, "oddsB": 1.2, "betFractionPct": 45 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Repeated compounding multiplies bankroll sequentially: winning +54% then losing −45% leaves 1.54 × 0.55 = 0.847—a −15.3% permanent hole! Maximizing long-run wealth means maximizing expected LOG wealth g(f).",
+      "prompt": "Inspect the concave parabolic g(f) curve peaking cleanly at f* = 17.5%.",
+      "targetParams": { "winProbPct": 55, "oddsB": 1.2, "betFractionPct": 17.5 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "At Full Kelly f* = 17.5%, you extract the absolute highest long-run growth (+1.83%/round). Yet look at ≥50% Drawdown Risk: even at optimal Kelly, nearly half of portfolios suffer brutal 50%+ drawdowns!",
+      "prompt": "Check ≥50% Drawdown Risk at Full Kelly (17.5%) vs Half-Kelly (9%).",
+      "targetParams": { "winProbPct": 55, "oddsB": 1.2, "betFractionPct": 9.0 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not ignore Kelly and maximize single-bet Expected Value by going 100% all-in? One single loss wipes wealth to zero forever—turning finite multiplicative survival into 100% ruin!",
+      "prompt": "Check Double-Kelly (~35%): zero long-run growth despite huge volatility.",
+      "targetParams": { "winProbPct": 55, "oddsB": 1.2, "betFractionPct": 35 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Because g(f) flattens symmetrically right at its peak, betting Half-Kelly (0.5 f*) sacrifices only 25% of maximum CAGR while cutting variance by 75%—protecting against slightly overestimated win probability.",
+      "prompt": "Compare Half-Kelly (9%) growth (+1.40%) vs Full Kelly (17.5%) (+1.83%).",
+      "targetParams": { "winProbPct": 55, "oddsB": 1.2, "betFractionPct": 9.0 },
+      "dominoSteps": [
+        "Wealth compounds multiplicatively rather than adding linearly",
+        "Large drawdowns require exponentially larger gains to recover",
+        "Going past Double-Kelly turns positive-EV edges negative geometrically",
+        "Fractional Kelly captures ~75% of peak growth at ~25% of volatility"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Ed Thorp used fractional Kelly sizing in blackjack and his Princeton-Newport hedge fund, Warren Buffett concentrates in high-edge bets without levering past Kelly, and leveraged ETFs suffer daily Kelly overbetting decay.",
+      "prompt": "Try raising Payout Odds to 2.0× and observe Full Kelly shift.",
+      "targetParams": { "winProbPct": 55, "oddsB": 2.0, "betFractionPct": 16 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Rescuing an overleveraged fund stuck at f = 45% (winning 55% at 1.2:1 odds), tune Bet Fraction into the Half-Kelly sweet spot to earn Compound Growth ≥ +1.15%/bet while keeping ≥50% Drawdown Risk ≤ 32.0%.",
+      "prompt": "Escape overbetting ruin with Fractional Kelly discipline, then Check Solution.",
+      "targetParams": { "winProbPct": 55, "oddsB": 1.2, "betFractionPct": 45 }
+    }
+  ]
+}

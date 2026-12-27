@@ -1,0 +1,110 @@
+{
+  "id": "biology/heart-ventricles",
+  "subject": "biology",
+  "instrumentId": "biology-heart-ventricles",
+  "title": "Why the Left Ventricle Is 3× Thicker",
+  "subtitle": "Pressure-flow asymmetry between delicate lung capillaries and the entire systemic body.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["pressure-flow", "trade-off", "feedback-loop", "conservation"],
+  "references": [
+    {
+      "title": "OpenStax Anatomy & Physiology 2e — Heart Anatomy & Cardiac Cycle",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+    }
+  ],
+  "honestyNote": "Educational non-clinical schematic model. Real cardiac mechanics involve complex 3D helical fiber orientation, Frank-Starling preload curves, valve regurgitation dynamics, and neurohormonal feedback not represented in this simplified Laplace pressure-wall model.",
+  "initialParams": {
+    "rvWallMm": 4,
+    "lvWallMm": 11,
+    "systemicBpMmHg": 120,
+    "heartRateBpm": 72,
+    "viewMode": "cutaway",
+    "beating": true
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Slice the heart open coronally and you immediately notice an asymmetry: both ventricles pump the exact same volume of blood per beat, yet the left ventricle wall is nearly three times thicker than the right.",
+      "prompt": "Toggle Solid, Cutaway, and X-Ray views or isolate the Heart layer.",
+      "targetParams": { "rvWallMm": 4, "lvWallMm": 11, "systemicBpMmHg": 120, "viewMode": "cutaway" },
+      "actions": [
+        { "label": "Isolate Heart", "variant": "primary", "trigger": "isolateHeart" },
+        { "label": "Show All Layers", "trigger": "showAllLayers" }
+      ]
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Flow equals pressure gradient divided by resistance. The right ventricle only pushes blood centimeters away into low-resistance lungs (~22 mmHg). The left ventricle drives blood through meters of high-resistance systemic arteries (~120 mmHg).",
+      "prompt": "Compare pulmonary trunk pressure against systemic aortic pressure.",
+      "targetParams": { "rvWallMm": 4, "lvWallMm": 11, "systemicBpMmHg": 120, "viewMode": "xray" }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "By the Law of Laplace, wall stress rises with chamber pressure. The LV adds sarcomeres in parallel to stay thick enough to generate 120 mmHg without tearing or failing to eject.",
+      "prompt": "Observe what happens if LV muscle is too thin for systemic blood pressure.",
+      "targetParams": { "rvWallMm": 4, "lvWallMm": 7.5, "systemicBpMmHg": 125, "viewMode": "cutaway" },
+      "actions": [
+        { "label": "Restore Normal 11mm LV", "variant": "good", "setParams": { "lvWallMm": 11, "systemicBpMmHg": 120 } }
+      ]
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not make the right ventricle just as thick and powerful as the left? Thickening the RV spikes pulmonary capillary pressure, forcing fluid across microscopic alveolar membranes—causing pulmonary edema.",
+      "prompt": "Click 'Thicken RV' to watch lung capillary pressure cross the edema threshold.",
+      "targetParams": { "rvWallMm": 4, "lvWallMm": 11, "systemicBpMmHg": 120 },
+      "actions": [
+        { "label": "Thicken RV (8.5 mm)", "variant": "warn", "setParams": { "rvWallMm": 8.5 } },
+        { "label": "Reset RV (4.0 mm)", "setParams": { "rvWallMm": 4 } }
+      ]
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Chronic high blood pressure triggers an irreversible cascade: the LV adapts by thickening inward, shrinking its internal cavity and stiffening diastolic filling—eventually backing pressure up into the lungs anyway.",
+      "prompt": "Simulate 10 years of untreated 165 mmHg hypertension.",
+      "targetParams": { "rvWallMm": 4, "lvWallMm": 18.5, "systemicBpMmHg": 165 },
+      "dominoSteps": [
+        "Chronic 165 mmHg systemic afterload",
+        "LV concentric hypertrophy (18.5 mm wall)",
+        "Internal cavity shrinks & wall stiffens",
+        "Left atrial pressure backs up into lungs"
+      ],
+      "actions": [
+        { "label": "Simulate 10 Yrs High BP", "variant": "warn", "setParams": { "lvWallMm": 18.5, "systemicBpMmHg": 165 } },
+        { "label": "Restore Baseline", "setParams": { "lvWallMm": 11, "systemicBpMmHg": 120 } }
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Cardiologists measure LV wall thickness via echocardiography to catch hypertensive remodeling early, before stiff chambers progress to heart failure with preserved ejection fraction.",
+      "prompt": "Compare normal 120 mmHg geometry to early stage adaptation.",
+      "targetParams": { "rvWallMm": 4, "lvWallMm": 11.5, "systemicBpMmHg": 120 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: The systemic load has risen to 140 mmHg. Tune RV and LV wall thicknesses so Lung Pressure stays ≤ 24 mmHg, Systemic Perfusion stays ≥ 88%, and Wall Stiffness stays ≤ 38%.",
+      "prompt": "Set Systemic Load to 140 mmHg, tune RV & LV walls, then Check Solution.",
+      "targetParams": { "rvWallMm": 6.5, "lvWallMm": 8.5, "systemicBpMmHg": 140 }
+    }
+  ]
+}

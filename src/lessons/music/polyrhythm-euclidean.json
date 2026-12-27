@@ -1,0 +1,88 @@
+{
+  "id": "music/polyrhythm-euclidean",
+  "subject": "music",
+  "instrumentId": "music-euclidean-rhythm",
+  "title": "Euclidean Rhythms & Maximally Even Grooves",
+  "subtitle": "How Euclid's greatest-common-divisor algorithm generates the world's most iconic drum patterns.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["harmonics", "closure-error", "boundary-condition"],
+  "references": [
+    {
+      "title": "Toussaint, G. (2005) — The Euclidean Algorithm Generates Traditional Musical Rhythms",
+      "url": "https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf"
+    }
+  ],
+  "honestyNote": "Generates strictly quantized binary onset grids with equal velocity. Real percussionists shape groove through micro-timing swing, ghost notes, call-and-response phrasing, and dynamic accents that pure Euclidean math leaves unmodeled.",
+  "initialParams": { "pulsesK": 3, "stepsN": 8, "rotation": 0, "bpm": 116 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Try placing 3 drum hits as evenly as possible inside 8 slots. Because 8 isn't divisible by 3, the hits spread to gaps [3, 3, 2]—forming the infectious Cuban tresillo heard across pop, jazz, and reggaeton.",
+      "prompt": "Click Play Groove to hear E(3, 8) rotate around the circle.",
+      "targetParams": { "pulsesK": 3, "stepsN": 8, "rotation": 0, "bpm": 116 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Bjorklund's algorithm distributes remainders across the circle so inter-onset gaps never differ by more than 1 step. Notice the geometric polygon formed by connecting the hits looks nearly regular.",
+      "prompt": "Step through Cinquillo E(5, 8) and compare its gap sequence [2, 1, 2, 1, 2].",
+      "targetParams": { "pulsesK": 5, "stepsN": 8, "rotation": 0, "bpm": 116 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Coprime numbers—where gcd(k, n) = 1—cannot split cleanly into identical halves. That arithmetic tension keeps the ear leaning forward instead of falling asleep on a flat grid.",
+      "prompt": "Compare E(4, 12) (flat symmetric 3-3-3-3) against E(5, 12).",
+      "targetParams": { "pulsesK": 5, "stepsN": 12, "rotation": 0, "bpm": 120 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not just play E(4, 8) or E(6, 12) for every dance track? Equal gaps collapse into square repetition—useful for a bass drum anchor, yet dull as a lead melodic clave.",
+      "prompt": "Switch to E(6, 12) and observe Coprime Check turn to No.",
+      "targetParams": { "pulsesK": 6, "stepsN": 12, "rotation": 0, "bpm": 120 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "That exact same maximal-evenness math reappears in particle accelerator timing triggers, Bresenham pixel line drawing, and the diatonic major scale (7 notes maximally spaced across 12 semitones: E(7,12)).",
+      "prompt": "Trace the surprising link between drum grooves and major scales.",
+      "targetParams": { "pulsesK": 7, "stepsN": 12, "rotation": 0, "bpm": 120 },
+      "dominoSteps": [
+        "Distribute k items across n discrete cyclic slots",
+        "Euclidean remainders restrict gaps to strictly two adjacent integers",
+        "In time: E(7, 12) = West African standard bell pattern",
+        "In pitch: E(7, 12) = 7-note diatonic major scale [2,2,1,2,2,2,1]!"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Hardware synthesizers, drum machines, and film composers generate interlocking polyrhythms instantly by rotating a single E(k, n) necklace across different voices.",
+      "prompt": "Rotate E(7, 12) by 2 steps to feel how phase shift alters the downbeat.",
+      "targetParams": { "pulsesK": 7, "stepsN": 12, "rotation": 2, "bpm": 120 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Inside a 12-step bar (n = 12), choose between 5 and 7 hits (k) so gcd(k, 12) = 1—forming a coprime, asymmetric clave timeline.",
+      "prompt": "Avoid E(6, 12) and find a coprime E(k, 12), then Check Solution.",
+      "targetParams": { "pulsesK": 6, "stepsN": 12, "rotation": 0, "bpm": 120 }
+    }
+  ]
+}

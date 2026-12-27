@@ -1,0 +1,88 @@
+{
+  "id": "chemistry/ideal-vs-real-gas",
+  "subject": "chemistry",
+  "instrumentId": "chemistry-real-gas",
+  "title": "Ideal vs. Real Gases & Van der Waals Forces",
+  "subtitle": "Where PV = nRT breaks down—and how molecular stickiness vs. size fight each other.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["trade-off", "boundary-condition", "pressure-flow"],
+  "references": [
+    {
+      "title": "OpenStax Chemistry 2e — 9.6 Non-Ideal Gas Behavior",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-6-non-ideal-gas-behavior"
+    }
+  ],
+  "honestyNote": "Uses the classic two-parameter Van der Waals equation with constant empirical a and b values. Near or below critical temperature Tc, the cubic isotherm exhibits an unphysical van der Waals loop rather than flat liquid-vapor coexistence (Maxwell construction).",
+  "initialParams": { "gasId": "co2", "temperatureK": 310, "volumeL": 0.25 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "The Ideal Gas Law pretends molecules are ghostly dimensionless points that never attract each other. Compress carbon dioxide into a tiny cylinder and actual pressure diverges dramatically from PV = nRT.",
+      "prompt": "Compare the solid blue real curve against the dashed ideal curve at 0.25 L.",
+      "targetParams": { "gasId": "co2", "temperatureK": 310, "volumeL": 0.25 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Van der Waals adds two real-world corrections: constant 'b' subtracts excluded molecular volume (raising pressure), while constant 'a' accounts for sticky intermolecular attraction (pulling pressure down).",
+      "prompt": "Switch to Helium (nearly ideal) and contrast with Ammonia (strong H-bonds).",
+      "targetParams": { "gasId": "he", "temperatureK": 310, "volumeL": 0.25 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "The compressibility factor Z = PV/(nRT) captures which force wins: Z < 1 means sticky attractions pull molecules inward; Z > 1 means finite hard-sphere volume leaves less free space to bounce.",
+      "prompt": "Compress CO₂ to 0.12 L at 650 K and watch Z jump above 1.0!",
+      "targetParams": { "gasId": "co2", "temperatureK": 650, "volumeL": 0.12 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not trust PV = nRT to design high-pressure scuba tanks or industrial CO₂ pipelines? At 310 K and 0.25 L/mol, ideal gas over-predicts CO₂ pressure by more than 40%—dangerously mis-sizing vessels and relief valves!",
+      "prompt": "Check CO₂ at 280 K and 0.20 L/mol to see the massive pressure collapse.",
+      "targetParams": { "gasId": "co2", "temperatureK": 280, "volumeL": 0.2 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Attractions are precisely what let refrigeration cycles liquefy refrigerants and allow decaf coffee roasters to extract caffeine cleanly with supercritical CO₂ above 304 K and 73 atm.",
+      "prompt": "Trace the path from sticky gas to liquefaction.",
+      "targetParams": { "gasId": "co2", "temperatureK": 290, "volumeL": 0.18 },
+      "dominoSteps": [
+        "Cooling lowers kinetic energy relative to attraction parameter 'a'",
+        "Molecules linger together, crashing Z far below 1.0",
+        "Below critical Tc, attractive clusters condense into liquid droplets",
+        "High-pressure engineers must switch to Peng-Robinson or real steam tables"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Aerospace rocket tanks (cryogenic LOX), hydrogen fuel cells (700 bar), and natural-gas custody meters all apply real-gas Z factors so accountants bill actual molecules, not ideal-gas phantoms.",
+      "prompt": "Compare Nitrogen (N₂) at 300 K vs 600 K under tight compression.",
+      "targetParams": { "gasId": "n2", "temperatureK": 300, "volumeL": 0.15 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Keeping Carbon Dioxide (CO₂) tightly compressed at V ≤ 0.25 L/mol, tune Temperature so molecular attractions and excluded volume cancel out (0.92 ≤ Z ≤ 1.08).",
+      "prompt": "Raise Temperature until Z lands near 1.00, then Check Solution.",
+      "targetParams": { "gasId": "co2", "temperatureK": 300, "volumeL": 0.2 }
+    }
+  ]
+}

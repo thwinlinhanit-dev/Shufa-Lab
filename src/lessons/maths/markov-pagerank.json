@@ -1,0 +1,88 @@
+{
+  "id": "maths/markov-pagerank",
+  "subject": "maths",
+  "instrumentId": "maths-markov-pagerank",
+  "title": "Markov Chains, Spider Traps & PageRank",
+  "subtitle": "How a 15% random jump saves web ranking—and why transition matrices converge to eigenvectors.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["feedback-loop", "boundary-condition", "conservation"],
+  "references": [
+    {
+      "title": "Page, L. & Brin, S. (1998) — The Anatomy of a Large-Scale Hypertextual Web Search Engine",
+      "url": "http://infolab.stanford.edu/pub/papers/google.pdf"
+    }
+  ],
+  "honestyNote": "Iterates an exact 4-state dense transition matrix without dangling-node redistribution or personalized teleport vectors. Real search graphs contain billions of nodes requiring sparse power iteration and spam-farm defenses.",
+  "initialParams": { "dampingAlpha": 0.85, "spiderTrap": true, "steps": 20 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Imagine an eternal web surfer clicking random outgoing links. After dozens of clicks, the fraction of time spent on each page stabilizes into a stationary distribution—ranking pages by how much link authority flows into them.",
+      "prompt": "Slide Power Iteration Step from 1 to 25 and watch probabilities settle.",
+      "targetParams": { "dampingAlpha": 0.85, "spiderTrap": false, "steps": 20 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Each step simply multiplies the previous rank vector by transition matrix P: π(t+1) = P·π(t). Total probability always stays conserved at 100%, converging exponentially toward the dominant eigenvector.",
+      "prompt": "Observe L1 Convergence drop toward zero by step 15.",
+      "targetParams": { "dampingAlpha": 0.85, "spiderTrap": false, "steps": 16 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Turn on the Node C Spider Trap (self-loop C → C): without teleportation, every surfer who reaches C stays stuck forever—until damping factor α < 1 gives surfers a (1 − α) chance to teleport to any random page.",
+      "prompt": "Compare α = 0.85 with Spider Trap ON vs OFF.",
+      "targetParams": { "dampingAlpha": 0.85, "spiderTrap": true, "steps": 20 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not set damping α = 1.00 to make ranking 'purely based on links'? Click No Teleport (α = 1.0 Trap): Node C swallows nearly 100% of all authority, starving Node A, B, and D toward zero!",
+      "prompt": "Tap No Teleport (α=1.0 Trap) and watch Node C absorb everything.",
+      "targetParams": { "dampingAlpha": 1.0, "spiderTrap": true, "steps": 25 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Damping α sets the eigenvalue spectral gap: smaller α converges in fewer matrix multiplications across massive graphs, while erasing fine structural differences between pages—forcing an exact speed-vs-fidelity compromise.",
+      "prompt": "Trace how α tunes spectral gap and spam resistance.",
+      "targetParams": { "dampingAlpha": 0.85, "spiderTrap": true, "steps": 22 },
+      "dominoSteps": [
+        "Real web graph contains disconnected sinks and link loops",
+        "Pure Markov walk (α = 1.0) collapses completely inside traps",
+        "Teleport matrix (1 − α)J restores ergodicity and guarantees convergence rate α^t",
+        "α = 0.85 balances link structure with fast sparse matrix convergence"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Beyond web search, personalized PageRank powers social friend recommendations, protein-interaction rankings in bioinformatics, citation impact networks, and urban transit centrality analysis.",
+      "prompt": "Test α = 0.75 vs α = 0.88 on the trapped graph.",
+      "targetParams": { "dampingAlpha": 0.75, "spiderTrap": true, "steps": 20 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: With Node C Spider Trap ON, tune damping factor α inside 0.72–0.88 and iteration step t so Node A stays ≥ 18%, Trap C drops ≤ 56%, and L1 residual converges ≤ 0.008.",
+      "prompt": "Rescue the network from the α = 1.0 spider trap, then Check Solution.",
+      "targetParams": { "dampingAlpha": 1.0, "spiderTrap": true, "steps": 8 }
+    }
+  ]
+}

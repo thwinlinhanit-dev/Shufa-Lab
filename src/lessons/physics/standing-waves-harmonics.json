@@ -1,0 +1,93 @@
+{
+  "id": "physics/standing-waves-harmonics",
+  "subject": "physics",
+  "instrumentId": "physics-standing-waves",
+  "title": "Standing Waves, Normal Modes & the 4× Tension Law",
+  "subtitle": "Why doubling a string's pitch takes four times the tension—not two.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["harmonics", "trade-off", "boundary-condition"],
+  "references": [
+    {
+      "title": "OpenStax University Physics Vol. 1 — 16.6 Standing Waves and Resonance",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance"
+    }
+  ],
+  "honestyNote": "Models an ideal flexible string with rigid infinitely heavy bridges, zero air drag, and zero bending stiffness. Real steel strings exhibit slight inharmonicity (higher overtones run sharp) and yield well before theoretical tensile limits when fatigued.",
+  "initialParams": {
+    "lengthM": 0.65,
+    "tensionN": 90,
+    "linearDensityGPerM": 0.5,
+    "harmonicN": 1
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Pluck a string tied down at both ends and traveling waves reflect back and forth, interfering into stationary patterns called standing waves—with pinned zero-motion nodes and oscillating antinodes.",
+      "prompt": "Click Pluck String to hear the fundamental mode, then step n upward.",
+      "targetParams": { "lengthM": 0.65, "tensionN": 90, "linearDensityGPerM": 0.5, "harmonicN": 1 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Because both ends cannot move, only integer half-wavelengths fit inside length L: λₙ = 2L/n. That boundary condition quantizes vibration into discrete integer harmonics fₙ = n·(v / 2L).",
+      "prompt": "Step to harmonic mode n = 3 and count 4 green nodes across the span.",
+      "targetParams": { "lengthM": 0.65, "tensionN": 90, "linearDensityGPerM": 0.5, "harmonicN": 3 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Wave speed along a stretched string is v = √(T/μ)—tension divided by mass per unit length inside a square root. That square root makes tension four times more expensive than you might expect.",
+      "prompt": "Compare n = 1 at 40 N vs 160 N (4× tension exactly doubles frequency!).",
+      "targetParams": { "lengthM": 0.65, "tensionN": 160, "linearDensityGPerM": 0.5, "harmonicN": 1 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not tune every note on a piano by stretching identical steel wires tighter? Raising pitch just one octave multiplies tension by 4×, rapidly pushing wire past its 240 N breaking point.",
+      "prompt": "Push tension past 240 N to trigger mechanical wire failure.",
+      "targetParams": { "lengthM": 0.65, "tensionN": 255, "linearDensityGPerM": 0.5, "harmonicN": 1 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "That 4× tension law forces grand pianos into a massive 20-ton cast-iron frame, tapering string lengths, and wrapping bass strings in copper to boost linear density μ without snapping.",
+      "prompt": "Trace how the square-root wave equation shapes instrument architecture.",
+      "targetParams": { "lengthM": 0.85, "tensionN": 120, "linearDensityGPerM": 1.8, "harmonicN": 2 },
+      "dominoSteps": [
+        "Boundary condition L pins allowed wavelengths to 2L/n",
+        "v = √(T/μ) requires 4× tension to double frequency",
+        "Single-gauge strings would either snap high or turn floppy low",
+        "Instruments vary length L, wound mass μ, and iron frames together"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Suspension bridge cables, guitar frets, and laser optical cavities all obey the same eigenvalue quantization: length, tension, and density dictate which frequencies resonate and amplify.",
+      "prompt": "Shorten length L to 0.32 m to see how a guitar fret raises pitch one octave safely.",
+      "targetParams": { "lengthM": 0.325, "tensionN": 90, "linearDensityGPerM": 0.5, "harmonicN": 1 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Tune the string's fundamental mode (n = 1) to Concert A4 (440 ± 3 Hz) while keeping tension safely at or below the 240 N breaking limit.",
+      "prompt": "Adjust L, μ, and T to hit 440 Hz on n = 1, then Check Solution.",
+      "targetParams": { "lengthM": 0.65, "tensionN": 70, "linearDensityGPerM": 0.5, "harmonicN": 2 }
+    }
+  ]
+}

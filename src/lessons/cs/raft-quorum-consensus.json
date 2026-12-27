@@ -1,0 +1,88 @@
+{
+  "id": "cs/raft-quorum-consensus",
+  "subject": "cs",
+  "instrumentId": "cs-raft-quorum",
+  "title": "Distributed Consensus, Quorums & Split-Brain",
+  "subtitle": "How W + R > N defeats stale reads—and why odd cluster sizes give maximum fault tolerance per dollar.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["trade-off", "boundary-condition", "conservation"],
+  "references": [
+    {
+      "title": "Ongaro, D. & Ousterhout, J. (2014) — In Search of an Understandable Consensus Algorithm (Raft)",
+      "url": "https://raft.github.io/raft.pdf"
+    }
+  ],
+  "honestyNote": "Models static strict quorum intersection (W + R > N) and majority leader safety (W > N/2). Production Raft/Paxos also track monotonic term numbers, log-prefix matching, and dynamic cluster membership reconfigurations.",
+  "initialParams": { "clusterSizeN": 5, "writeQuorumW": 3, "readQuorumR": 3, "crashedNodes": 0, "partitionedNodes": 0 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "When five database replicas run across five datacenters, cables break and servers crash. Quorum rules ensure that even when some nodes go dark, any surviving read overlaps at least one node holding the newest write!",
+      "prompt": "Inject 1 Crashed and 1 Partitioned node on the 5-node cluster.",
+      "targetParams": { "clusterSizeN": 5, "writeQuorumW": 3, "readQuorumR": 3, "crashedNodes": 1, "partitionedNodes": 1 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "By the pigeonhole principle, if every write updates W nodes and every read queries R nodes inside an N-node group, forcing W + R > N guarantees the two sets overlap on at least one fresh replica!",
+      "prompt": "Adjust W and R bars below and watch the green/blue overlap zone.",
+      "targetParams": { "clusterSizeN": 5, "writeQuorumW": 4, "readQuorumR": 2, "crashedNodes": 0, "partitionedNodes": 0 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Drop W = 2 on a 5-node cluster: now two disconnected sides of a network split (2 nodes vs 3 nodes) can BOTH accept writes at the same time! That's Split-Brain—divergent conflicting histories.",
+      "prompt": "Set Write Quorum (W) to 2 and watch Cluster Safety flash Split-Brain Risk.",
+      "targetParams": { "clusterSizeN": 5, "writeQuorumW": 2, "readQuorumR": 4, "crashedNodes": 0, "partitionedNodes": 1 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not set W = 5, R = 1 so every write hits all replicas for fast reads? Crash just 1 single server and the entire cluster halts writes completely—zero fault tolerance!",
+      "prompt": "Test W = 5 with Crashed = 1 and see Read/Write Live fail.",
+      "targetParams": { "clusterSizeN": 5, "writeQuorumW": 5, "readQuorumR": 1, "crashedNodes": 1, "partitionedNodes": 0 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Choosing W and R inside W + R > N tunes read-vs-write latency AND availability asymmetry: read-heavy systems raise W to stay consistent with R=2, while balanced Raft sets W = R = majority ⌊N/2⌋ + 1.",
+      "prompt": "Compare W=3, R=3 vs W=5, R=1 under 1 crashed node.",
+      "targetParams": { "clusterSizeN": 5, "writeQuorumW": 3, "readQuorumR": 3, "crashedNodes": 1, "partitionedNodes": 0 },
+      "dominoSteps": [
+        "CAP theorem prevents simultaneous Consistency and Availability during partitions",
+        "Strict majority write W > N/2 prevents two separated halves from electing two leaders",
+        "Adding R + W > N prevents stale reads without locking all N replicas",
+        "Odd cluster sizes (3, 5, 7) maximize tolerated faults per machine"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Kubernetes etcd, CockroachDB, Consul, and DynamoDB all rely on strict quorum math—defaulting to 3 or 5 replicas across distinct availability zones so single-rack power outages pass invisibly.",
+      "prompt": "Test a 7-node global cluster tolerating 3 simultaneous failures.",
+      "targetParams": { "clusterSizeN": 7, "writeQuorumW": 4, "readQuorumR": 4, "crashedNodes": 2, "partitionedNodes": 1 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: On a 5-node cluster suffering 1 crashed node AND 1 partitioned node, reconfigure W and R so reads & writes stay LIVE with zero stale reads (W + R > 5) and zero Split-Brain risk.",
+      "prompt": "Restore Linearizable Quorum under fault conditions, then Check Solution.",
+      "targetParams": { "clusterSizeN": 5, "writeQuorumW": 5, "readQuorumR": 1, "crashedNodes": 1, "partitionedNodes": 1 }
+    }
+  ]
+}

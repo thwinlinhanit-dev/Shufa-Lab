@@ -1,0 +1,88 @@
+{
+  "id": "cs/bloom-filter-hashing",
+  "subject": "cs",
+  "instrumentId": "cs-bloom-filter",
+  "title": "Bloom Filters, Hash Collisions & Probabilistic Memory",
+  "subtitle": "How databases answer 'is it definitely NOT here?' in just 8 bits per item—and why too many hashes backfire.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["trade-off", "boundary-condition", "conservation"],
+  "references": [
+    {
+      "title": "Bloom, B. H. (1970) — Space/Time Trade-offs in Hash Coding with Allowable Errors, CACM",
+      "url": "https://dl.acm.org/doi/10.1145/362686.362692"
+    }
+  ],
+  "honestyNote": "Uses deterministic double-hashing (two FNV-1a seeds) on synthetic string keys. Standard Bloom filters cannot delete items (clearing a 1 could erase another key) and assume uniform independent hashes.",
+  "initialParams": { "bitCountM": 128, "hashCountK": 4, "insertedN": 20 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A Bloom filter stores zero keys—only a tiny array of 0s and 1s. Each inserted item hashes to k bit positions and flips them to 1. If ANY bit for a query is still 0, the item is 100% definitely absent.",
+      "prompt": "Inspect the blue 1-bits set by inserting 20 keys across 128 bits.",
+      "targetParams": { "bitCountM": 128, "hashCountK": 4, "insertedN": 20 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "All 1s doesn't prove presence—overlapping hashes from OTHER keys can collide on those exact slots, triggering a false positive. That probability follows p ≈ (1 − e^(−kn/m))^k.",
+      "prompt": "Check Empirical FP against the amber theoretical curve below.",
+      "targetParams": { "bitCountM": 128, "hashCountK": 4, "insertedN": 20 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Calculus reveals the sweet spot: optimal hash count k* = (m/n) ln(2) fills the bit vector to EXACTLY 50% ones—maximizing Shannon information entropy across every single bit of memory.",
+      "prompt": "Notice the amber U-shaped curve bottoms out right near 50% fill!",
+      "targetParams": { "bitCountM": 128, "hashCountK": 4, "insertedN": 20 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not crank hash count k up to 10 to be 'extra safe'? Extra hashes flood the vector with 1s until bit saturation passes 85%—turning nearly every query into a false alarm!",
+      "prompt": "Slide Hash Functions (k) to 10 and watch false positives climb sharply.",
+      "targetParams": { "bitCountM": 128, "hashCountK": 10, "insertedN": 20 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Because false negatives are strictly impossible, CDNs and databases place tiny Bloom filters in RAM directly in front of slow SSDs—eliminating 95%+ of useless disk lookups for missing keys.",
+      "prompt": "Trace the RAM-to-SSD filter architecture.",
+      "targetParams": { "bitCountM": 160, "hashCountK": 5, "insertedN": 20 },
+      "dominoSteps": [
+        "Incoming query checks tiny Bloom filter sitting in CPU L2/RAM",
+        "95%+ of absent keys hit at least one 0-bit → instant negative return",
+        "Slow disk/network SSTable read is completely bypassed",
+        "Tiny ~1–5% false positives merely fall through to normal exact lookup"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "RocksDB, Cassandra, PostgreSQL, Google Chrome's Safe Browsing URL checker, and Medium's 'already read' feed filter all save gigabytes of RAM with Bloom filters.",
+      "prompt": "Shrink Memory Size to 48 bits to witness catastrophic saturation.",
+      "targetParams": { "bitCountM": 48, "hashCountK": 4, "insertedN": 20 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: With n ≥ 20 keys inserted and memory budget m ≤ 160 bits, optimize hash count k (≤ 7) so theoretical false-positive rate stays ≤ 5.5%.",
+      "prompt": "Balance memory m and hash count k* near 50% fill, then Check Solution.",
+      "targetParams": { "bitCountM": 96, "hashCountK": 9, "insertedN": 20 }
+    }
+  ]
+}

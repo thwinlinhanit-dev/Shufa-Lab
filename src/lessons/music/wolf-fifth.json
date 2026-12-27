@@ -1,0 +1,122 @@
+{
+  "id": "music/wolf-fifth",
+  "subject": "music",
+  "instrumentId": "music-wolf-fifth",
+  "title": "The Wolf Fifth & Equal Temperament",
+  "subtitle": "Why twelve pure 3:2 fifths refuse to close an octave—and how musicians split the error.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["closure-error", "trade-off", "harmonics", "log-scale"],
+  "references": [
+    {
+      "title": "OpenStax University Physics Vol. 1 — Sound Interference & Beats",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/17-6-beats"
+    },
+    {
+      "title": "Benson, Music: A Mathematical Offering (Cambridge University Press)"
+    }
+  ],
+  "honestyNote": "This Web Audio synthesizer uses additive triangle+sine harmonics with a 2.8 kHz lowpass filter at A4 = 440 Hz. Real acoustic pianos also exhibit string inharmonicity (octave stretching) and room acoustics that slightly alter beat perception.",
+  "initialParams": {
+    "tuningSystem": "pythagorean",
+    "commaShiftCents": 0,
+    "scopeMode": "wave"
+  },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "A piano keyboard repeats every 12 semitones, yet tuning pure 3-to-2 fifths around the Circle of Fifths never quite lands back on the starting note. Play C and G, then compare it to the G-sharp to D-sharp Wolf Fifth.",
+      "prompt": "Trigger C–G vs. the G#–D# Wolf Fifth to hear the beating difference.",
+      "targetParams": { "tuningSystem": "pythagorean", "commaShiftCents": 0 },
+      "actions": [
+        { "label": "Play Pure C–G", "variant": "primary", "trigger": "playCG" },
+        { "label": "Play Wolf G#–D#", "variant": "warn", "trigger": "playWolfFifth" }
+      ]
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Pitch perception is logarithmic: stacking twelve pure 3-to-2 fifths multiplies frequency by (3/2)^12, which is 129.746. Seven pure octaves multiply by 2^7, which is 128. The leftover gap—23.46 cents—is the Pythagorean comma.",
+      "prompt": "Inspect the Circle of Fifths and switch to FFT spectrum to see harmonic alignment.",
+      "targetParams": { "tuningSystem": "pythagorean", "commaShiftCents": 0, "scopeMode": "fft" },
+      "actions": [
+        { "label": "Show FFT Spectrum", "setParams": { "scopeMode": "fft" } },
+        { "label": "Play C Major", "variant": "primary", "trigger": "playCmajor" }
+      ]
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "No integer power of 3 can ever equal an integer power of 2 because 3 is odd and 2 is even. Just as 12 lunar months do not cleanly fill a solar year, nature leaves an irreducible closure error.",
+      "prompt": "Compare Just Intonation (pure 5:4 thirds in C) against Pythagorean.",
+      "targetParams": { "tuningSystem": "just", "commaShiftCents": 0, "scopeMode": "wave" },
+      "actions": [
+        { "label": "Try Just Intonation (C)", "setParams": { "tuningSystem": "just" } },
+        { "label": "Play C Major Triad", "variant": "good", "trigger": "playCmajor" }
+      ]
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not keep 11 fifths mathematically pure? Because all 23.46 cents of error get dumped into the single remaining interval—the G# to D# Wolf Fifth—whose 2nd and 3rd harmonics beat wildly at nearly 17 Hz.",
+      "prompt": "Switch back to Pythagorean and hear F# Major or G#–D# howl.",
+      "targetParams": { "tuningSystem": "pythagorean", "commaShiftCents": 0 },
+      "actions": [
+        { "label": "Hear Wolf Fifth Howl", "variant": "warn", "trigger": "playWolfFifth" },
+        { "label": "Play F# Major", "trigger": "playFsharpMajor" }
+      ]
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Temperament choices reshape musical history: Meantone makes C major thirds crystalline, which forces composers to avoid remote sharp keys—until Equal Temperament unlocks modulation across all 12 keys.",
+      "prompt": "Trace the domino chain from tuning choice to harmonic freedom.",
+      "targetParams": { "tuningSystem": "custom", "commaShiftCents": -5.377 },
+      "dominoSteps": [
+        "Choose Meantone (−5.38¢/fifth) for pure 5:4 major thirds",
+        "Remote fifths accumulate +40¢ error",
+        "Composers locked out of distant keys (F#, C#)",
+        "Switch to 12-TET (−1.96¢/fifth) unlocks all 24 keys"
+      ],
+      "actions": [
+        { "label": "Hear Meantone C Major", "setParams": { "tuningSystem": "custom", "commaShiftCents": -5.377 }, "trigger": "playCmajor" },
+        { "label": "Hear 12-TET Equal", "variant": "primary", "setParams": { "tuningSystem": "equal", "commaShiftCents": -1.955 }, "trigger": "playFsharpMajor" }
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Modern pianos use 12-Tone Equal Temperament, splitting the 23.46-cent comma evenly (-1.955¢ per fifth). Every key becomes playable, trading away pure 5:4 thirds for universal modulation.",
+      "prompt": "Test F# Major and C Major under 12-TET Equal Temperament.",
+      "targetParams": { "tuningSystem": "equal", "commaShiftCents": -1.955 },
+      "actions": [
+        { "label": "Play C Major (12-TET)", "trigger": "playCmajor" },
+        { "label": "Play F# Major (12-TET)", "variant": "primary", "trigger": "playFsharpMajor" }
+      ]
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Eliminate the Wolf Fifth! Use the Fifth Tempering Shift slider (starting from Pythagorean 0.00¢) until the worst fifth error across ALL 12 keys is 3.20 cents or less.",
+      "prompt": "Adjust Fifth Tempering Shift until Worst Fifth Error ≤ 3.20¢, then Check Solution.",
+      "targetParams": { "tuningSystem": "custom", "commaShiftCents": 0 },
+      "actions": [
+        { "label": "Reset to Pythagorean (0¢)", "setParams": { "tuningSystem": "custom", "commaShiftCents": 0 } }
+      ]
+    }
+  ]
+}

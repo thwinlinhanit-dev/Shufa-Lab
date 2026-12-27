@@ -1,0 +1,88 @@
+{
+  "id": "cs/cache-locality-hierarchy",
+  "subject": "cs",
+  "instrumentId": "cs-cache-locality",
+  "title": "CPU Cache Lines, Spatial Locality & False Sharing",
+  "subtitle": "Why O(n) memory stride beats Big-O intuition 10×—and how invisible cache lines stall multicore threads.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["boundary-condition", "trade-off", "pressure-flow"],
+  "references": [
+    {
+      "title": "Drepper, U. (2007) — What Every Programmer Should Know About Memory",
+      "url": "https://people.akkadia.org/cpumemory.pdf"
+    }
+  ],
+  "honestyNote": "Simulates a 512-byte educational L1 cache with fixed 4-cycle hit and 120-cycle miss latencies and deterministic LRU eviction. Modern CPUs use multi-level L1/L2/L3 hierarchies, hardware stream prefetchers, and complex out-of-order store buffers.",
+  "initialParams": { "strideElements": 1, "blockBytes": 64, "associativity": 2, "threadPaddingBytes": 64 },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "CPUs never fetch a single 4-byte float from RAM—they haul an entire 64-byte cache line (16 consecutive floats) at once. Read sequentially and 15 out of 16 reads hit L1 cache almost for free!",
+      "prompt": "Look at the trace grid: 1 red Cold Miss followed by 15 green Hits!",
+      "targetParams": { "strideElements": 1, "blockBytes": 64, "associativity": 2, "threadPaddingBytes": 64 }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Every byte address splits into a Tag, Set Index, and Block Offset. With 2-way or 4-way associativity, addresses mapping to the same set don't immediately clobber each other—slashing conflict misses.",
+      "prompt": "Compare 1-way vs 4-way at Stride 8 to watch amber Conflict Misses vanish.",
+      "targetParams": { "strideElements": 8, "blockBytes": 64, "associativity": 1, "threadPaddingBytes": 64 }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Main DRAM sits ~120+ cycles away from the CPU core while L1 responds in 4 cycles. Spatial locality amortizes one expensive memory trip across an entire 64-byte block—delivering real 10× speedups with zero algorithmic Big-O change.",
+      "prompt": "Compare Avg Access Cost between Stride 1 (~11 cyc) and Stride 16 (~120 cyc).",
+      "targetParams": { "strideElements": 1, "blockBytes": 64, "associativity": 2, "threadPaddingBytes": 64 }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not pack two threads' counters right next to each other (0B gap) to 'save RAM'? Because both counters sit inside the SAME 64-byte cache line, Cores 0 and 1 fight over ownership via MESI invalidations—triggering False Sharing!",
+      "prompt": "Set Thread Counter Padding to 0 bytes and observe False Sharing turn Active.",
+      "targetParams": { "strideElements": 1, "blockBytes": 64, "associativity": 2, "threadPaddingBytes": 0 }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Cache-oblivious design flipped modern software architecture: Struct-of-Arrays (SoA) beats Array-of-Structs, B-trees beat linked lists, and thread-local counters padded to 64 bytes scale linearly across 64 cores.",
+      "prompt": "Trace the false-sharing multicore stall.",
+      "targetParams": { "strideElements": 1, "blockBytes": 64, "associativity": 2, "threadPaddingBytes": 0 },
+      "dominoSteps": [
+        "Thread A and Thread B update independent 4-byte integers at 0B and 4B",
+        "Both integers reside inside one 64-byte MESI cache coherency line",
+        "Each write invalidates the other core's entire line across the CPU interconnect",
+        "Adding a 2nd thread actually runs SLOWER than a single thread!"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "High-frequency trading engines, game Entity Component Systems (ECS), Linux kernel per-CPU variables (____cacheline_aligned), and BLAS matrix tiling all engineer data layout strictly around 64-byte cache lines.",
+      "prompt": "Restore 64B line, Stride 1, and 64B thread padding to verify clean isolation.",
+      "targetParams": { "strideElements": 1, "blockBytes": 64, "associativity": 2, "threadPaddingBytes": 64 }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Repair this broken memory layout—fix stride, cache line/associativity, and counter padding so L1 Hit Rate reaches ≥ 90%, Avg Access Cost drops ≤ 14.0 cycles, and False Sharing is eliminated.",
+      "prompt": "Eliminate misses and false sharing, then Check Solution.",
+      "targetParams": { "strideElements": 16, "blockBytes": 16, "associativity": 1, "threadPaddingBytes": 0 }
+    }
+  ]
+}

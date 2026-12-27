@@ -1,0 +1,88 @@
+{
+  "id": "biology/enzyme-kinetics",
+  "subject": "biology",
+  "instrumentId": "biology-enzyme-kinetics",
+  "title": "Enzyme Kinetics, Saturation & Drug Inhibition",
+  "subtitle": "Why flooding a cell with substrate defeats competitive blockers—but never noncompetitive ones.",
+  "estimatedMinutes": 5,
+  "mentalModels": ["boundary-condition", "trade-off", "conservation"],
+  "references": [
+    {
+      "title": "OpenStax Biology 2e — Ch. 6.5 Enzymes & Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    }
+  ],
+  "honestyNote": "Models single-substrate hyperbolic steady-state kinetics (Michaelis-Menten) assuming [S] ≫ [E] and negligible product inhibition. Allosteric multi-subunit enzymes like hemoglobin follow sigmoidal Hill kinetics instead.",
+  "initialParams": { "inhibition": "competitive", "inhibitorMm": 4, "substrateMm": 10, "viewMode": "mm" },
+  "beats": [
+    {
+      "id": "what",
+      "shortLabel": "What",
+      "badge": "01 · WHAT",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Enzymes accelerate reactions millions of times—until every active site is busy. Adding more substrate speeds things up at first, then flattens asymptotically toward a hard ceiling called Vmax.",
+      "prompt": "Drag Substrate [S] from 1 to 50 mM and watch velocity flatten near 100.",
+      "targetParams": { "inhibition": "none", "inhibitorMm": 0, "substrateMm": 10, "viewMode": "mm" }
+    },
+    {
+      "id": "how",
+      "shortLabel": "How",
+      "badge": "02 · HOW",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Km measures affinity: it is the substrate concentration needed to reach half of Vmax. Small Km means tight binding; competitive inhibitors raise apparent Km while leaving true Vmax intact.",
+      "prompt": "Compare Competitive vs Non-comp. at [I] = 4 mM.",
+      "targetParams": { "inhibition": "competitive", "inhibitorMm": 4, "substrateMm": 10, "viewMode": "mm" }
+    },
+    {
+      "id": "why",
+      "shortLabel": "Why",
+      "badge": "03 · WHY",
+      "depths": ["first", "engineer"],
+      "narration": "Switch to Lineweaver-Burk to straighten the hyperbola into a line. Notice how competitive inhibitors pivot around the exact same Y-intercept (unchanged 1/Vmax), while noncompetitive ones raise the ceiling permanently.",
+      "prompt": "Toggle Lineweaver-Burk and switch between Competitive and Non-comp.",
+      "targetParams": { "inhibition": "noncompetitive", "inhibitorMm": 4, "substrateMm": 10, "viewMode": "lb" }
+    },
+    {
+      "id": "why-not",
+      "shortLabel": "Why Not",
+      "badge": "04 · WHY NOT",
+      "depths": ["first", "engineer"],
+      "narration": "Why not overpower every enzyme inhibitor by dumping in massive substrate? Against a noncompetitive blocker attached to an allosteric pocket, extra substrate hits a permanently lowered Vmax ceiling.",
+      "prompt": "Push [S] to 50 mM under Non-comp. inhibition—rate still stalls near 33%!",
+      "targetParams": { "inhibition": "noncompetitive", "inhibitorMm": 4, "substrateMm": 50, "viewMode": "mm" }
+    },
+    {
+      "id": "second-order",
+      "shortLabel": "2nd Order",
+      "badge": "05 · 2ND ORDER",
+      "depths": ["engineer"],
+      "narration": "Medicinal chemists deliberately choose inhibition class: irreversible covalent or noncompetitive drugs cannot be easily bypassed when a tumor or bacterium accumulates upstream metabolites.",
+      "prompt": "Trace why drug resistance favors allosteric blockers.",
+      "targetParams": { "inhibition": "uncompetitive", "inhibitorMm": 4, "substrateMm": 30, "viewMode": "mm" },
+      "dominoSteps": [
+        "Competitive drug blocks the active site alongside natural substrate",
+        "Upstream substrate piles up because the enzyme slows down",
+        "High [S] statistically displaces the competitive drug (apparent Km overcome)",
+        "Noncompetitive/uncompetitive drugs keep Vmax suppressed despite backlog"
+      ]
+    },
+    {
+      "id": "real",
+      "shortLabel": "Real Use",
+      "badge": "06 · REAL USE",
+      "depths": ["spark", "first", "engineer"],
+      "narration": "Statins competitively block cholesterol synthesis, penicillin covalently disables bacterial cell-wall enzymes, and emergency physicians infuse ethanol to competitively block methanol poisoning.",
+      "prompt": "Explore Uncompetitive binding dropping both Vmax′ and Km′ together.",
+      "targetParams": { "inhibition": "uncompetitive", "inhibitorMm": 2, "substrateMm": 15, "viewMode": "lb" }
+    },
+    {
+      "id": "solve",
+      "shortLabel": "Solve It",
+      "badge": "07 · SOLVE IT",
+      "depths": ["engineer"],
+      "narration": "Mission: Keeping inhibitor concentration [I] ≥ 4.0 mM, recover reaction speed to ≥ 72% of true Vmax by choosing the only bypassable mechanism and saturating [S].",
+      "prompt": "Switch mechanism and raise [S] until v ≥ 72% Vmax, then Check Solution.",
+      "targetParams": { "inhibition": "noncompetitive", "inhibitorMm": 4, "substrateMm": 20, "viewMode": "mm" }
+    }
+  ]
+}
